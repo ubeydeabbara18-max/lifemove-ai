@@ -4,14 +4,19 @@ from recommender import recommend
 
 SIGHTS_PER_DAY = 3
 MAX_SIGHT_MINUTES = 480       # max total visiting time of sights per day
-MAX_RADIUS_KM = 10            # a day's places must be within this distance of its first place
+MAX_RADIUS_KM = 7             # a day's places must be within this distance of its first place
 FULL_DAY_MINUTES = 300        # a day with this much sightseeing gets no separate lunch stop
-PROXIMITY_PENALTY = 0.05      # score points lost per km of distance
+PROXIMITY_PENALTY = 0.08      # score points lost per km between sights
+RESTAURANT_PENALTY = 0.12     # score points lost per km of detour for a meal
 POOL_FACTOR = 3               # candidate places considered per needed place
 
 DAY_START = 9 * 60 + 30       # 09:30
 LUNCH_NOT_BEFORE = 12 * 60 + 30
 DINNER_NOT_BEFORE = 19 * 60
+
+SIGHT_CATEGORIES = ("attraction", "entertainment")
+# Evening events (shows, concerts, matches) are not daytime sightseeing stops.
+EVENING_ONLY_TAGS = {"evening", "opera", "ballet", "concert", "football", "show"}
 
 
 # ---------- distance and travel time ----------
@@ -44,6 +49,27 @@ def format_time(minutes):
 
 
 # ---------- choosing places ----------
+
+def tags_of(place):
+    return {t.strip() for t in (place["tags"] or "").split(";") if t.strip()}
+
+
+def is_daytime_sight(place):
+    """Sights for the day: attractions and entertainment, except evening-only events."""
+    return place["category"] in SIGHT_CATEGORIES and not (tags_of(place) & EVENING_ONLY_TAGS)
+
+
+def can_serve(restaurant, meal):
+    """Check that a restaurant suits the meal ('lunch' or 'dinner') using its tags."""
+    tags = tags_of(restaurant)
+    if "breakfast" in tags:
+        return False
+    if meal == "lunch" and "dinner" in tags and "lunch" not in tags:
+        return False
+    if meal == "dinner" and "lunch" in tags and "dinner" not in tags:
+        return False
+    return True
+
 
 def build_day_groups(sights, days):
     """Split the best sights into groups of nearby places, one group per day."""
@@ -89,21 +115,25 @@ def order_route(group):
     return route
 
 
-def center_of(route):
-    return {
-        "lat": sum(p["lat"] for p in route) / len(route),
-        "lng": sum(p["lng"] for p in route) / len(route),
-    }
+def pick_restaurant(restaurants, meal, before, after=None):
+    """Best restaurant for a meal, considering its score and the detour it causes.
 
-
-def pick_restaurant(restaurants, point):
-    """Best restaurant considering its score and its distance from a point."""
-    if not restaurants:
+    before: the place visited before the meal; after: the place visited after it.
+    """
+    options = [r for r in restaurants if can_serve(r, meal)]
+    if not options:
         return None
-    return max(
-        restaurants,
-        key=lambda r: r["score"] - PROXIMITY_PENALTY * distance(point, r),
-    )
+    # Prefer restaurants that fit the budget (budget_score above 0), if there are any.
+    affordable = [r for r in options if r["budget_score"] > 0]
+    options = affordable or options
+
+    def detour_km(r):
+        km = distance(before, r)
+        if after:
+            km += distance(r, after) - distance(before, after)
+        return km
+
+    return max(options, key=lambda r: r["score"] - RESTAURANT_PENALTY * detour_km(r))
 
 
 # ---------- building the timetable ----------
@@ -155,7 +185,7 @@ def schedule_day(day_number, route, lunch, dinner):
 def generate_itinerary(trip):
     """Main function: returns a list of days for the given trip."""
     ranked = recommend(trip)
-    sights = [p for p in ranked if p["category"] in ("attraction", "activity")]
+    sights = [p for p in ranked if is_daytime_sight(p)]
     restaurants = [p for p in ranked if p["category"] == "restaurant"]
 
     routes = [order_route(g) for g in build_day_groups(sights, trip["days"])]
@@ -163,14 +193,19 @@ def generate_itinerary(trip):
     lunches = []
     for route in routes:
         full_day = sum(p["duration_min"] for p in route) >= FULL_DAY_MINUTES
-        lunch = None if full_day else pick_restaurant(restaurants, center_of(route))
+        lunch = None
+        if not full_day:
+            index = min(2, len(route))
+            before = route[index - 1]
+            after = route[index] if index < len(route) else None
+            lunch = pick_restaurant(restaurants, "lunch", before, after)
         if lunch:
             restaurants.remove(lunch)
         lunches.append(lunch)
 
     dinners = []
     for route in routes:
-        dinner = pick_restaurant(restaurants, route[-1])
+        dinner = pick_restaurant(restaurants, "dinner", route[-1])
         if dinner:
             restaurants.remove(dinner)
         dinners.append(dinner)
@@ -179,10 +214,14 @@ def generate_itinerary(trip):
         schedule_day(i + 1, routes[i], lunches[i], dinners[i])
         for i in range(len(routes))
     ]
-
+    
 
 if __name__ == "__main__":
     tests = {
+        "2 days, history + food": {
+            "destination": "Istanbul", "days": 2, "travelers": 3,
+            "budget": 8000, "interests": ["history", "food"],
+        },
         "3 days, history + food": {
             "destination": "Istanbul", "days": 3, "travelers": 2,
             "budget": 20000, "interests": ["history", "food"],
@@ -195,15 +234,15 @@ if __name__ == "__main__":
 
     for title, trip in tests.items():
         itinerary = generate_itinerary(trip)
-        print("\n########## - itinerary.py:198", title, "##########")
-        print(f"Days requested: {trip['days']}, days generated: {len(itinerary)} - itinerary.py:199")
+        print("\n##########", title, "##########")
+        print(f"Days requested: {trip['days']}, days generated: {len(itinerary)}")
 
         for day in itinerary:
-            print(f"\nDAY {day['day']}  (travel time: {day['travel_minutes']} min) - itinerary.py:202")
+            print(f"\nDAY {day['day']}  (travel time: {day['travel_minutes']} min)")
             for s in day["stops"]:
                 t = s["travel_from_previous"]
                 move = f"  <- {t['mode']} {t['minutes']} min ({t['km']} km)" if t else ""
-                print(f"{s['start']}{s['end']}  {s['kind']:<6} {s['name']} [{s['area']}]{move} - itinerary.py:206")
+                print(f"{s['start']}-{s['end']}  {s['kind']:<6} {s['name']} [{s['area']}]{move}")
 
         names = [s["name"] for d in itinerary for s in d["stops"]]
-        print("\nDuplicate places: - itinerary.py:209", len(names) - len(set(names)))
+        print("\nDuplicate places:", len(names) - len(set(names)))

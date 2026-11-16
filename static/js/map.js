@@ -1,4 +1,4 @@
-const COLORS = ["#d62828", "#1d7874", "#f77f00", "#6a4c93", "#2a9d8f", "#e76f51", "#264653"];
+const COLORS = ["#d62828", "#1d4ed8", "#f77f00", "#6a4c93", "#2a9d8f", "#b5179e", "#4d4d4d"];
 const itinerary = window.ITINERARY || [];
 
 function escapeHtml(text) {
