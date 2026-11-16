@@ -1,0 +1,43 @@
+{
+  "city": "Istanbul",
+  "currency": "TRY",
+  "last_checked": "2026-11-16",
+  "eur_to_try": {
+    "rate": 55.67,
+    "rate_date": "2026-11-13",
+    "source": "https://www.hemenhesap.com/en/istanbul-museum-ticket-prices"
+  },
+  "istanbulkart": {
+    "full_fare_per_ride": 46.20,
+    "valid_from": "2026-07-20",
+    "applies_to": ["bus", "metro", "tram", "metrobus_base", "funicular", "cable_car"],
+    "source": "https://www.haberturk.com/tam-ve-ogrenci-akbil-ne-kadar-oldu-aylik-abonman-ucreti-kac-tl-2026-istanbul-da-tam-ve-ogrenci-akbil-ne-kadar-oldu-3899253",
+    "note": "Transfers within a short window are discounted; metrobus and Marmaray are distance-based"
+  },
+  "ferries": {
+    "city_ferry_cross_bosphorus": {
+      "fare": 59.28,
+      "example": "Kadikoy-Besiktas",
+      "source": "https://www.feribotseferleri.com.tr/rehber/bogazda-vapurla-keyifli-rotalar-2026",
+      "note": "Secondary source; may predate the July 2026 increase"
+    },
+    "princes_islands_one_way": {
+      "fare": 151.23,
+      "operator": "Sehir Hatlari",
+      "source": "https://www.enuygun.com/bilgi/adalar-a-nasil-gidilir/"
+    },
+    "bosphorus_short_tour_foreign": {
+      "fare": 340.0,
+      "source": "https://e-yasamrehberi.com/deniz_ulasimi/sehir-hatlari-kisa-bogaz-turu.htm"
+    }
+  },
+  "taxi": {
+    "meter_start": 71.94,
+    "source": "https://www.istiklal.com.tr/genel/istanbul-toplu-ulasim-zammi-kabul-edildi-yeni-ucretler-ne-kadar-oldu-1099558h"
+  },
+  "planning_defaults": {
+    "avg_rides_per_day": 4,
+    "avg_daily_transport_cost": 184.80,
+    "note": "4 rides x 46.20 TL; add ferry fares separately"
+  }
+}
