@@ -1,59 +1,100 @@
 {% extends "base.html" %}
 
+{% block title %}Your Istanbul plan{% endblock %}
+
 {% block head %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 
 {% block content %}
-<h1>Your {{ trip.destination }} plan</h1>
-<p class="subtitle">
+<h1>Your trip to {{ trip.destination }}</h1>
+<p class="summary">
   {{ trip.days }} day(s) &middot; {{ trip.travelers }} traveler(s) &middot;
-  budget {{ "%.0f"|format(trip.budget) }} TL &middot;
-  interests: {{ trip.interests | join(', ') }}
+  Budget: {{ "{:,.0f}".format(trip.budget) }} TL &middot;
+  Interests: {{ trip.interests | join(", ") }}
 </p>
 
 {% if itinerary | length < trip.days %}
 <p class="notice">
-  We could only fill {{ itinerary | length }} of your {{ trip.days }} days
-  with the places currently in our database.
+  We could only build {{ itinerary | length }} day(s) from the available places
+  (you asked for {{ trip.days }}).
 </p>
 {% endif %}
 
+<section class="budget {% if budget.over_budget %}over{% else %}ok{% endif %}">
+  <h2>Estimated cost</h2>
+  <table class="cost-table">
+    <tr><td>Activities and entrance fees</td><td>{{ "{:,.0f}".format(budget.totals.activities) }} TL</td></tr>
+    <tr><td>Food (planned lunch and dinner)</td><td>{{ "{:,.0f}".format(budget.totals.food) }} TL</td></tr>
+    <tr><td>Public transport</td><td>{{ "{:,.0f}".format(budget.totals.transport) }} TL</td></tr>
+    <tr class="total"><td>Total for {{ trip.travelers }} traveler(s)</td><td>{{ "{:,.0f}".format(budget.totals.total) }} TL</td></tr>
+    <tr><td>Your budget</td><td>{{ "{:,.0f}".format(budget.budget) }} TL</td></tr>
+  </table>
+
+  {% if budget.over_budget %}
+  <p class="warn">
+    Warning: the estimated total is over your budget by
+    {{ "{:,.0f}".format(-budget.difference) }} TL.
+    Try fewer paid attractions, or increase your budget.
+  </p>
+  {% else %}
+  <p class="good">
+    The estimated total is within your budget. About
+    {{ "{:,.0f}".format(budget.difference) }} TL left.
+  </p>
+  {% endif %}
+  <p class="cost-note">
+    Estimates only. Breakfast, shopping, and getting to and from your hotel are not included.
+    Actual prices may differ.
+  </p>
+</section>
+
 <div class="legend">
   {% for day in itinerary %}
-  <span class="legend-item"><i class="dot" data-day="{{ loop.index0 }}"></i>Day {{ day.day }}</span>
+  <span class="legend-item">
+    <span class="dot" data-day="{{ loop.index0 }}"></span> Day {{ day.day }}
+  </span>
   {% endfor %}
 </div>
+
 <div id="map"></div>
-<p class="map-note">Lines connect the places of each day in order. They are straight lines, not real routes.</p>
+<p class="map-note">Lines connect the stops of each day in order. They are straight lines, not real routes.</p>
 
 {% for day in itinerary %}
+{% set d = loop.index0 %}
+{% set cost = budget.days[d] %}
 <section class="day">
   <h2>Day {{ day.day }}</h2>
   <ul class="stops">
-    {% for s in day.stops %}
-      {% if s.travel_from_previous %}
-      <li class="travel">
-        {{ s.travel_from_previous.mode | capitalize }} &middot;
-        {{ s.travel_from_previous.minutes }} min ({{ s.travel_from_previous.km }} km)
-      </li>
-      {% endif %}
-      <li class="stop {{ s.kind }}" data-key="{{ day.day - 1 }}-{{ loop.index0 }}">
-        <div class="num">{{ loop.index }}</div>
-        <div class="time">{{ s.start }} - {{ s.end }}</div>
-        <div class="info">
-          <strong>{{ s.name }}</strong>
-          <span class="tag">{{ s.category | capitalize }}</span>
-          <div class="meta">
-            {{ s.area }} &middot;
-            {% if s.price_tl > 0 %}{{ "%.0f"|format(s.price_tl) }} TL per person{% else %}Free{% endif %}
-          </div>
-          <div class="desc">{{ s.description }}</div>
+    {% for stop in day.stops %}
+    {% if stop.travel_from_previous %}
+    <li class="travel">
+      {{ stop.travel_from_previous.mode | capitalize }} &middot;
+      {{ stop.travel_from_previous.minutes }} min
+      ({{ stop.travel_from_previous.km }} km)
+    </li>
+    {% endif %}
+    <li class="stop" data-key="{{ d }}-{{ loop.index0 }}">
+      <span class="num">{{ loop.index }}</span>
+      <div class="stop-body">
+        <div class="time">{{ stop.start }} - {{ stop.end }}</div>
+        <div class="name">
+          {{ stop.name }}
+          <span class="tag">{{ stop.category | capitalize }}</span>
         </div>
-      </li>
+        <div class="meta">
+          {{ stop.area }} &middot;
+          {% if stop.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(stop.price_tl) }} TL per person{% endif %}
+        </div>
+        <div class="desc">{{ stop.description }}</div>
+      </div>
+    </li>
     {% endfor %}
   </ul>
-  <p class="day-travel">Estimated travel time: {{ day.travel_minutes }} min</p>
+  <p class="day-travel">
+    Estimated travel time: {{ day.travel_minutes }} min &middot;
+    Estimated cost for the day: {{ "{:,.0f}".format(cost.total) }} TL
+  </p>
 </section>
 {% endfor %}
 

@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 
+from budget import calculate_budget
 from itinerary import generate_itinerary
 from validation import DESTINATIONS, INTERESTS, validate_trip
 
@@ -32,7 +33,8 @@ def plan():
         return render_form(request.form, request.form.getlist("interests"), errors, 400)
 
     itinerary = generate_itinerary(data)
-    return render_template("plan.html", trip=data, itinerary=itinerary)
+    budget = calculate_budget(itinerary, data)
+    return render_template("plan.html", trip=data, itinerary=itinerary, budget=budget)
 
 
 if __name__ == "__main__":
