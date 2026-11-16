@@ -1,11 +1,27 @@
 name,city,category,lat,lng,price_tl,duration_min,tags,price_level,area,description
-Hagia Sophia,Istanbul,attraction,41.0086,28.9802,0,60,history;religion;architecture,1,Sultanahmet,Iconic former church and mosque from the 6th century
-Topkapi Palace,Istanbul,attraction,41.0115,28.9833,1500,120,history;architecture;museum,3,Sultanahmet,Ottoman palace with treasury and Bosphorus views
-Blue Mosque,Istanbul,attraction,41.0054,28.9768,0,40,history;religion;architecture,1,Sultanahmet,Famous mosque with six minarets and blue interior tiles
-Basilica Cistern,Istanbul,attraction,41.0084,28.9779,900,45,history;architecture,2,Sultanahmet,Ancient underground water reservoir
-Galata Tower,Istanbul,attraction,41.0256,28.9741,900,50,history;views;architecture,2,Galata,Medieval tower with panoramic city views
-Grand Bazaar,Istanbul,activity,41.0107,28.9680,0,90,shopping;culture;food,1,Beyazit,One of the largest covered markets in the world
-Bosphorus Cruise,Istanbul,activity,41.0185,28.9740,400,120,nature;views;relaxation,2,Eminonu,Boat tour along the Bosphorus strait
-Hafiz Mustafa 1864,Istanbul,restaurant,41.0166,28.9709,250,45,food;dessert;turkish,2,Sirkeci,Famous for baklava and Turkish delight
-Karakoy Lokantasi,Istanbul,restaurant,41.0235,28.9770,700,75,food;turkish,3,Karakoy,Modern Turkish cuisine in a historic bank building
-Pandeli,Istanbul,restaurant,41.0165,28.9707,600,75,food;turkish;history,3,Eminonu,Classic Ottoman restaurant above the Spice Bazaar
+Hagia Sophia,Istanbul,attraction,41.0086,28.9802,1390,90,history;architecture;religion;photography,3,Fatih,Historic Byzantine and Ottoman landmark with a visitor gallery
+Topkapi Palace,Istanbul,attraction,41.0115,28.9833,2750,180,history;ottoman;palace;museum;architecture,3,Fatih,Ottoman imperial palace with courtyards and historic collections
+Basilica Cistern,Istanbul,attraction,41.0084,28.9779,1950,60,history;architecture;underground;photography,3,Fatih,Underground Byzantine water cistern with illuminated columns
+Blue Mosque,Istanbul,attraction,41.0054,28.9768,0,45,religion;architecture;history;culture,1,Fatih,Historic imperial mosque known for its blue interior tiles
+Galata Tower,Istanbul,attraction,41.0256,28.9741,1670,60,history;architecture;view;photography,3,Beyoglu,Medieval stone tower offering panoramic city views
+Dolmabahce Palace,Istanbul,attraction,41.0391,29.0007,2000,120,history;ottoman;palace;architecture,3,Besiktas,Ornate Ottoman palace beside the Bosphorus
+Suleymaniye Mosque,Istanbul,attraction,41.0163,28.9639,0,45,religion;architecture;history;view,1,Fatih,Large Ottoman mosque with a peaceful courtyard and city views
+Grand Bazaar,Istanbul,attraction,41.0107,28.968,0,90,shopping;culture;history;handicrafts,2,Fatih,Historic covered market with shops for gifts and local products
+Spice Bazaar,Istanbul,attraction,41.0165,28.9709,0,45,shopping;food;culture;spices,2,Fatih,Traditional market known for spices sweets and Turkish delights
+Istiklal Street,Istanbul,attraction,41.034,28.977,0,90,shopping;walking;food;nightlife;culture,2,Beyoglu,Busy pedestrian street with shops cafes and historic buildings
+Ortakoy Mosque,Istanbul,attraction,41.047,29.027,0,40,architecture;religion;photography;bosphorus,1,Besiktas,Waterfront mosque with a famous Bosphorus bridge view
+Gulhane Park,Istanbul,attraction,41.0131,28.981,0,60,nature;walking;family;relaxation,1,Fatih,Historic green park beside Topkapi Palace
+Istanbul Archaeological Museums,Istanbul,attraction,41.0119,28.9816,835,120,history;archaeology;museum;culture,2,Fatih,Museum complex displaying artifacts from ancient civilizations
+Museum of Turkish and Islamic Arts,Istanbul,attraction,41.0055,28.9762,950,75,history;art;religion;museum,2,Fatih,Museum displaying Islamic art carpets and historical objects
+Rumeli Fortress,Istanbul,attraction,41.084,29.0567,335,90,history;fortress;architecture;view,2,Sariyer,Historic fortress overlooking the narrow Bosphorus passage
+Maiden's Tower,Istanbul,attraction,41.0211,29.0041,1500,75,history;island;view;photography,3,Uskudar,Small historic tower on an islet near the Asian shore
+Pierre Loti Hill,Istanbul,attraction,41.0543,28.933,0,60,view;photography;walking;relaxation,1,Eyupsultan,Scenic hill overlooking the Golden Horn
+Istanbul Aquarium,Istanbul,activity,40.963,28.85,1400,150,family;children;animals;indoor;education,3,Florya,Large themed aquarium with marine life exhibits
+Bosphorus Public Cruise,Istanbul,activity,41.0179,28.9709,400,120,boat;bosphorus;photography;family;view,2,Eminonu,Public sightseeing boat trip along the Bosphorus
+Princes Islands Ferry Trip,Istanbul,activity,40.874,29.129,250,360,island;nature;cycling;sea;relaxation,2,Adalar,Ferry trip to the Princes Islands for walking and cycling
+Fish Home Ahirkapi Restaurant,Istanbul,restaurant,41.0038,28.9812,900,75,restaurant;seafood;turkish;dinner,2,Fatih,Seafood restaurant serving fish and Turkish dishes
+Sultanahmet Fish House,Istanbul,restaurant,41.0082,28.9772,1000,75,restaurant;seafood;turkish;dinner,2,Fatih,Seafood restaurant near the historic Sultanahmet landmarks
+Rainbow Fish and Meat Restaurant,Istanbul,restaurant,41.0058,28.9788,900,75,restaurant;seafood;grill;turkish;family,2,Fatih,Casual restaurant serving grilled meat fish and Turkish food
+Family Garden Fish Meat Restaurant,Istanbul,restaurant,41.005,28.978,950,75,restaurant;seafood;grill;turkish;family,2,Fatih,Family friendly restaurant with seafood and grilled dishes
+Kumkapi Tiryakii,Istanbul,restaurant,41.0024,28.9605,1200,90,restaurant;seafood;meze;turkish;dinner,3,Fatih,Seafood restaurant in the traditional Kumkapi dining area
+Suad Restaurant Kebab Fish Steak House,Istanbul,restaurant,41.0088,28.977,1000,75,restaurant;kebab;seafood;steak;turkish,2,Fatih,Turkish restaurant offering kebabs seafood and grilled meats

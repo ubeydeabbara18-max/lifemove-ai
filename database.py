@@ -44,8 +44,9 @@ def import_places_from_csv():
     init_db()
     conn = get_connection()
     conn.execute("DELETE FROM places")
+    conn.execute("DELETE FROM sqlite_sequence WHERE name = 'places'")
 
-    with open(CSV_PATH, newline="", encoding="utf-8") as f:
+    with open(CSV_PATH, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
             conn.execute(
