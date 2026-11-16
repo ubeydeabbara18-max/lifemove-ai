@@ -1,0 +1,11 @@
+name,city,category,lat,lng,price_tl,duration_min,tags,price_level,area,description
+Hagia Sophia,Istanbul,attraction,41.0086,28.9802,0,60,history;religion;architecture,1,Sultanahmet,Iconic former church and mosque from the 6th century
+Topkapi Palace,Istanbul,attraction,41.0115,28.9833,1500,120,history;architecture;museum,3,Sultanahmet,Ottoman palace with treasury and Bosphorus views
+Blue Mosque,Istanbul,attraction,41.0054,28.9768,0,40,history;religion;architecture,1,Sultanahmet,Famous mosque with six minarets and blue interior tiles
+Basilica Cistern,Istanbul,attraction,41.0084,28.9779,900,45,history;architecture,2,Sultanahmet,Ancient underground water reservoir
+Galata Tower,Istanbul,attraction,41.0256,28.9741,900,50,history;views;architecture,2,Galata,Medieval tower with panoramic city views
+Grand Bazaar,Istanbul,activity,41.0107,28.9680,0,90,shopping;culture;food,1,Beyazit,One of the largest covered markets in the world
+Bosphorus Cruise,Istanbul,activity,41.0185,28.9740,400,120,nature;views;relaxation,2,Eminonu,Boat tour along the Bosphorus strait
+Hafiz Mustafa 1864,Istanbul,restaurant,41.0166,28.9709,250,45,food;dessert;turkish,2,Sirkeci,Famous for baklava and Turkish delight
+Karakoy Lokantasi,Istanbul,restaurant,41.0235,28.9770,700,75,food;turkish,3,Karakoy,Modern Turkish cuisine in a historic bank building
+Pandeli,Istanbul,restaurant,41.0165,28.9707,600,75,food;turkish;history,3,Eminonu,Classic Ottoman restaurant above the Spice Bazaar
