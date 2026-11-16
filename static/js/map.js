@@ -1,0 +1,91 @@
+const COLORS = ["#d62828", "#1d7874", "#f77f00", "#6a4c93", "#2a9d8f", "#e76f51", "#264653"];
+const itinerary = window.ITINERARY || [];
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+
+function numberIcon(number, color) {
+  return L.divIcon({
+    className: "num-marker",
+    html: '<span style="background:' + color + '">' + number + "</span>",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -14],
+  });
+}
+
+function hasValidLocation(stop) {
+  return (
+    typeof stop.lat === "number" && typeof stop.lng === "number" &&
+    !Number.isNaN(stop.lat) && !Number.isNaN(stop.lng) &&
+    stop.lat >= -90 && stop.lat <= 90 && stop.lng >= -180 && stop.lng <= 180
+  );
+}
+
+const map = L.map("map");
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: "&copy; OpenStreetMap contributors",
+}).addTo(map);
+
+const markers = {};
+const allPoints = [];
+
+itinerary.forEach(function (day, d) {
+  const color = COLORS[d % COLORS.length];
+  const line = [];
+
+  day.stops.forEach(function (stop, i) {
+    if (!hasValidLocation(stop)) {
+      return; // skip places without valid coordinates
+    }
+    const position = [stop.lat, stop.lng];
+    line.push(position);
+    allPoints.push(position);
+
+    const price = stop.price_tl > 0 ? Math.round(stop.price_tl) + " TL per person" : "Free";
+    const marker = L.marker(position, { icon: numberIcon(i + 1, color) }).addTo(map);
+    marker.bindPopup(
+      "<strong>" + escapeHtml(stop.name) + "</strong><br>" +
+      escapeHtml(stop.start) + " - " + escapeHtml(stop.end) + "<br>" +
+      escapeHtml(stop.area) + " &middot; " + price
+    );
+    markers[d + "-" + i] = marker;
+  });
+
+  if (line.length > 1) {
+    L.polyline(line, { color: color, weight: 4, opacity: 0.7 }).addTo(map);
+  }
+});
+
+if (allPoints.length > 0) {
+  map.fitBounds(allPoints, { padding: [30, 30] });
+} else {
+  map.setView([41.0082, 28.9784], 11); // Istanbul centre
+}
+
+// Colours for the legend dots and the number badges in the list
+document.querySelectorAll(".dot").forEach(function (el) {
+  el.style.background = COLORS[Number(el.dataset.day) % COLORS.length];
+});
+document.querySelectorAll(".day").forEach(function (section, d) {
+  section.querySelectorAll(".num").forEach(function (badge) {
+    badge.style.background = COLORS[d % COLORS.length];
+  });
+});
+
+// Click a place in the list: move the map to it
+document.querySelectorAll(".stop[data-key]").forEach(function (item) {
+  item.addEventListener("click", function () {
+    const marker = markers[item.dataset.key];
+    if (!marker) {
+      return;
+    }
+    map.setView(marker.getLatLng(), 15);
+    marker.openPopup();
+    document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});

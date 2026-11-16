@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+
 {% block content %}
 <h1>Your {{ trip.destination }} plan</h1>
 <p class="subtitle">
@@ -15,10 +19,18 @@
 </p>
 {% endif %}
 
+<div class="legend">
+  {% for day in itinerary %}
+  <span class="legend-item"><i class="dot" data-day="{{ loop.index0 }}"></i>Day {{ day.day }}</span>
+  {% endfor %}
+</div>
+<div id="map"></div>
+<p class="map-note">Lines connect the places of each day in order. They are straight lines, not real routes.</p>
+
 {% for day in itinerary %}
 <section class="day">
   <h2>Day {{ day.day }}</h2>
-  <ol class="stops">
+  <ul class="stops">
     {% for s in day.stops %}
       {% if s.travel_from_previous %}
       <li class="travel">
@@ -26,7 +38,8 @@
         {{ s.travel_from_previous.minutes }} min ({{ s.travel_from_previous.km }} km)
       </li>
       {% endif %}
-      <li class="stop {{ s.kind }}">
+      <li class="stop {{ s.kind }}" data-key="{{ day.day - 1 }}-{{ loop.index0 }}">
+        <div class="num">{{ loop.index }}</div>
         <div class="time">{{ s.start }} - {{ s.end }}</div>
         <div class="info">
           <strong>{{ s.name }}</strong>
@@ -39,10 +52,16 @@
         </div>
       </li>
     {% endfor %}
-  </ol>
+  </ul>
   <p class="day-travel">Estimated travel time: {{ day.travel_minutes }} min</p>
 </section>
 {% endfor %}
 
 <a href="{{ url_for('home') }}" class="btn secondary">Plan another trip</a>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.ITINERARY = {{ itinerary | tojson }};</script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
 {% endblock %}
