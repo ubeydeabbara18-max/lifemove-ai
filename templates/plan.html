@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Your trip details</h1>
+<p class="subtitle">Input accepted. The daily itinerary will appear here in the next steps.</p>
+
+<ul class="summary">
+  <li><strong>Destination:</strong> {{ trip.destination }}</li>
+  <li><strong>Days:</strong> {{ trip.days }}</li>
+  <li><strong>Travelers:</strong> {{ trip.travelers }}</li>
+  <li><strong>Total budget:</strong> {{ trip.budget }} TL</li>
+  <li><strong>Interests:</strong> {{ trip.interests | join(', ') }}</li>
+</ul>
+
+<a href="{{ url_for('home') }}" class="btn secondary">Back to form</a>
+{% endblock %}
