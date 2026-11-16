@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 
+from itinerary import generate_itinerary
 from validation import DESTINATIONS, INTERESTS, validate_trip
 
 app = Flask(__name__)
@@ -29,8 +30,9 @@ def plan():
     data, errors = validate_trip(request.form)
     if errors:
         return render_form(request.form, request.form.getlist("interests"), errors, 400)
-    # Steps 6 and 7 will generate the itinerary here.
-    return render_template("plan.html", trip=data, interests=INTERESTS)
+
+    itinerary = generate_itinerary(data)
+    return render_template("plan.html", trip=data, itinerary=itinerary)
 
 
 if __name__ == "__main__":

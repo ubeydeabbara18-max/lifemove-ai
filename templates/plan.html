@@ -1,16 +1,48 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Your trip details</h1>
-<p class="subtitle">Input accepted. The daily itinerary will appear here in the next steps.</p>
+<h1>Your {{ trip.destination }} plan</h1>
+<p class="subtitle">
+  {{ trip.days }} day(s) &middot; {{ trip.travelers }} traveler(s) &middot;
+  budget {{ "%.0f"|format(trip.budget) }} TL &middot;
+  interests: {{ trip.interests | join(', ') }}
+</p>
 
-<ul class="summary">
-  <li><strong>Destination:</strong> {{ trip.destination }}</li>
-  <li><strong>Days:</strong> {{ trip.days }}</li>
-  <li><strong>Travelers:</strong> {{ trip.travelers }}</li>
-  <li><strong>Total budget:</strong> {{ trip.budget }} TL</li>
-  <li><strong>Interests:</strong> {{ trip.interests | join(', ') }}</li>
-</ul>
+{% if itinerary | length < trip.days %}
+<p class="notice">
+  We could only fill {{ itinerary | length }} of your {{ trip.days }} days
+  with the places currently in our database.
+</p>
+{% endif %}
 
-<a href="{{ url_for('home') }}" class="btn secondary">Back to form</a>
+{% for day in itinerary %}
+<section class="day">
+  <h2>Day {{ day.day }}</h2>
+  <ol class="stops">
+    {% for s in day.stops %}
+      {% if s.travel_from_previous %}
+      <li class="travel">
+        {{ s.travel_from_previous.mode | capitalize }} &middot;
+        {{ s.travel_from_previous.minutes }} min ({{ s.travel_from_previous.km }} km)
+      </li>
+      {% endif %}
+      <li class="stop {{ s.kind }}">
+        <div class="time">{{ s.start }} - {{ s.end }}</div>
+        <div class="info">
+          <strong>{{ s.name }}</strong>
+          <span class="tag">{{ s.category | capitalize }}</span>
+          <div class="meta">
+            {{ s.area }} &middot;
+            {% if s.price_tl > 0 %}{{ "%.0f"|format(s.price_tl) }} TL per person{% else %}Free{% endif %}
+          </div>
+          <div class="desc">{{ s.description }}</div>
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+  <p class="day-travel">Estimated travel time: {{ day.travel_minutes }} min</p>
+</section>
+{% endfor %}
+
+<a href="{{ url_for('home') }}" class="btn secondary">Plan another trip</a>
 {% endblock %}
