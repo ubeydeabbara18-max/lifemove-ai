@@ -1,0 +1,25 @@
+.summary { color: #52606d; }
+.notice {
+  padding: 10px 12px;
+  background: #fff4e5;
+  border: 1px solid #f5c37b;
+  border-radius: 8px;
+}
+
+.budget {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd2d9;
+  background: #f9fafb;
+}
+.budget h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.cost-table { width: 100%; border-collapse: collapse; }
+.cost-table td { padding: 5px 0; border-bottom: 1px solid #e4e7eb; }
+.cost-table td:last-child { text-align: right; white-space: nowrap; }
+.cost-table .total td { font-weight: 700; }
+.budget.over { border-color: #e0a3a3; background: #fdf1f1; }
+.budget.ok { border-color: #9fd3a8; background: #f1faf3; }
+.warn { color: #b42318; font-weight: 600; margin: 10px 0 4px; }
+.good { color: #1b7a34; font-weight: 600; margin: 10px 0 4px; }
+.cost-note { font-size: 0.8rem; color: #7b8794; margin: 6px 0 0; }

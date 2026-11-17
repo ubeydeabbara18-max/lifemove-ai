@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LifeMove AI</title>
+  <title>{% block title %}LifeMove AI{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>  {% block head %}{% endblock %} <head>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/budget.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/stops.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+  {% block head %}{% endblock %}
+</head>
 <body>
   <header class="site-header">
     <a href="{{ url_for('home') }}" class="logo">LifeMove AI</a>
@@ -18,6 +22,8 @@
   <footer class="site-footer">
     Prices, opening hours, route and travel information are estimates and may change.
     Please verify them before you travel.
+    <br>
+    <a href="{{ url_for('limitations') }}">Limitations and data sources</a>
   </footer>
 
   {% block scripts %}{% endblock %}
