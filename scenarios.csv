@@ -1,0 +1,27 @@
+﻿#,City,Days,Travelers,Budget,Interests,Result,Total TL,Stops,Interest match,Check
+1,Istanbul,1,1,3000,history,Within budget,"1,900",5,60%,OK
+2,Istanbul,1,2,1500,food,Over budget,"1,577",5,100%,OK
+3,Istanbul,2,1,5000,culture+architecture,Over budget,"5,129",10,60%,OK
+4,Istanbul,2,3,8000,history+food,Over budget,"10,143",10,100%,OK
+5,Istanbul,3,2,20000,history+food,Within budget,"18,160",15,100%,OK
+6,Istanbul,3,4,12000,family,Over budget,"22,884",13,46%,OK
+7,Istanbul,3,1,4000,nature+view,Over budget,"4,479",15,40%,OK
+8,Istanbul,4,2,15000,shopping+food,Within budget,"12,647",20,60%,OK
+9,Istanbul,4,5,30000,culture+history,Over budget,"39,117",20,50%,OK
+10,Istanbul,5,2,25000,architecture+view,Over budget,"32,994",25,52%,OK
+11,Istanbul,5,6,20000,family+food,Over budget,"80,387",25,64%,OK
+12,Istanbul,6,3,35000,history+nature,Over budget,"45,177",30,40%,OK
+13,Istanbul,7,2,40000,history+food,Over budget,"45,487",34,85%,OK
+14,Istanbul,7,10,90000,culture+food+view,Over budget,"176,468",34,85%,OK
+15,Istanbul,7,1,6000,relaxation,Over budget,"19,232",32,21%,OK
+16,Istanbul,2,2,10000,nightlife,Over budget,"10,165",10,10%,OK
+17,Antalya,2,2,12000,history+food,Within budget,"9,080",10,90%,OK
+18,Antalya,2,3,20000,nature+relaxation,Within budget,"14,520",10,40%,OK
+19,Antalya,1,1,5000,culture,Within budget,"2,790",5,40%,OK
+20,Antalya,2,4,25000,food+view,Within budget,"17,400",10,80%,OK
+21,Istanbul,0,2,5000,history,Rejected: days,-,-,-,-
+22,Istanbul,3,11,5000,history,Rejected: travelers,-,-,-,-
+23,Istanbul,3,2,-100,history,Rejected: budget,-,-,-,-
+24,Istanbul,3,2,5000,(none),Rejected: interests,-,-,-,-
+25,Antalya,3,2,10000,history,Rejected: days,-,-,-,-
+26,Paris,3,2,10000,history,Rejected: destination,-,-,-,-

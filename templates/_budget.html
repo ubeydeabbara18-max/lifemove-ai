@@ -28,8 +28,9 @@
   </p>
   {% endif %}
   <p class="cost-note">
-    Estimates only. Public transport uses {{ budget.transit_fare }} TL per ride
-    (Istanbulkart full fare, valid from {{ budget.fare_valid_from }}); ferry fares are not included.
+    Estimates only. Public transport uses {{ budget.transit_fare }} TL per ride per person
+    ({{ budget.fare_label }}{% if budget.fare_valid_from %}, valid from {{ budget.fare_valid_from }}{% endif %}){% if not budget.fare_verified %}; this fare is not verified{% endif %}.
+    Ferries, long taxi rides and tours are not included.
     Breakfast, shopping, and getting to and from your hotel are not included.
     Actual prices may differ.
   </p>

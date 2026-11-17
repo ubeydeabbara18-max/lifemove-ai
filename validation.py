@@ -1,5 +1,9 @@
 import math
-DESTINATIONS = ["Istanbul"]
+
+DESTINATIONS = ["Istanbul", "Antalya"]
+
+# Longest trip each city supports with the current amount of place data.
+CITY_MAX_DAYS = {"Istanbul": 7, "Antalya": 2}
 
 # (value stored in the database tags, label shown to the user)
 INTERESTS = [
@@ -34,6 +38,7 @@ def _to_float(text):
         return None
     return number if math.isfinite(number) else None
 
+
 def validate_trip(form):
     """Check the trip form. Returns (clean_data, errors)."""
     data = {}
@@ -52,6 +57,11 @@ def validate_trip(form):
         errors["days"] = "Please enter the number of days as a whole number."
     elif not MIN_DAYS <= days <= MAX_DAYS:
         errors["days"] = f"Trip duration must be between {MIN_DAYS} and {MAX_DAYS} days."
+    elif "destination" in data and days > CITY_MAX_DAYS[destination]:
+        errors["days"] = (
+            f"{destination} is available for up to "
+            f"{CITY_MAX_DAYS[destination]} days in this version."
+        )
     else:
         data["days"] = days
 

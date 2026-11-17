@@ -24,6 +24,7 @@
           {% if stop.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(stop.price_tl) }} TL per person{% endif %}
         </div>
         <div class="desc">{{ stop.description }}</div>
+        {% if stop.why %}<div class="why">Why: {{ stop.why }}</div>{% endif %}
       </div>
       <div class="stop-actions">
         {% if not loop.first %}<button type="submit" name="action" value="up:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Move up">&uarr;</button>{% endif %}

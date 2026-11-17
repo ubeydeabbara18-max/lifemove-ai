@@ -28,6 +28,7 @@
 }
 .meta { font-size: 0.85rem; color: #52606d; }
 .desc { font-size: 0.85rem; color: #7b8794; }
+.why { margin-top: 4px; font-size: 0.8rem; color: #0b5fa5; }
 .travel { margin-left: 38px; padding: 4px 0; font-size: 0.8rem; color: #7b8794; }
 .day-travel { margin: 10px 0 0; font-size: 0.9rem; font-weight: 600; }
 .site-footer a { color: #0b5fa5; }

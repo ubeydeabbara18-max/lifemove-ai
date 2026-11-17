@@ -66,3 +66,18 @@ def test_unknown_interest_is_ignored():
 @pytest.mark.parametrize("budget", ["nan", "inf"])
 def test_special_number_words_are_rejected(budget):
     assert "budget" in validate_trip(form(budget=budget))[1]
+
+
+@pytest.mark.parametrize("city", ["Istanbul", "Antalya"])
+def test_all_pilot_cities_are_accepted(city):
+    assert "destination" not in validate_trip(form(destination=city, days="2"))[1]
+
+
+@pytest.mark.parametrize("city,days", [("Antalya", "2"), ("Istanbul", "7")])
+def test_city_day_limit_is_accepted(city, days):
+    assert "days" not in validate_trip(form(destination=city, days=days))[1]
+
+
+@pytest.mark.parametrize("city,days", [("Antalya", "3"), ("Istanbul", "8")])
+def test_city_day_limit_is_enforced(city, days):
+    assert "days" in validate_trip(form(destination=city, days=days))[1]

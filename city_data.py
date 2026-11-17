@@ -1,0 +1,27 @@
+# Antalya data. Coordinates come from real sources (Wikipedia, Sygic, Google Maps links on Wanderlog).
+# Row: (name, category, lat, lng, price_tl, minutes, tags, price_level, area, district,
+#       description, price_note, rating, rating_count, coordinate_source)
+# Prices are ESTIMATES. Ratings are Google ratings seen on Wanderlog (17 Nov 2026); None = not collected.
+
+ANTALYA = [
+    ("Kaleici Old Town", "attraction", 36.8851, 30.7042, 0, 120, "history;culture;architecture;walking;photography", 1, "Kaleici", "Muratpasa", "Walled old town with Ottoman houses, lanes and the old harbour", "Free to walk", None, None, "Sygic"),
+    ("Hadrian's Gate", "attraction", 36.8853, 30.7084, 0, 20, "history;architecture;photography", 1, "Kaleici", "Muratpasa", "Roman triple-arched gate at the entrance of the old town", "Free", None, None, "latitude.to"),
+    ("Yivli Minaret", "attraction", 36.8852, 30.7027, 0, 25, "history;architecture;religion;photography", 1, "Kaleici", "Muratpasa", "Seljuk fluted minaret, symbol of Antalya", "Free to see from outside", None, None, "latitude.to"),
+    ("Hidirlik Tower", "attraction", 36.88139, 30.70361, 0, 20, "history;view;photography", 1, "Kaleici", "Muratpasa", "Roman tower on the cliff with sea views", "Free", None, None, "Wikipedia"),
+    ("Antalya Museum", "attraction", 36.8859, 30.67977, 400, 120, "history;museum;culture;indoor;family", 2, "Konyaalti", "Muratpasa", "Archaeology museum with Perge and Side statues", "Sources differ 200-600 TL for foreigners; verify at muze.gov.tr", None, None, "Sygic"),
+    ("Karaalioglu Park", "attraction", 36.8797, 30.7054, 0, 60, "nature;view;relaxation;family;walking", 1, "Kaleici", "Muratpasa", "Clifftop park with sunset views of the Taurus mountains", "Free", None, None, "Sygic"),
+    ("Antalya Old Harbour", "attraction", 36.8844, 30.7021, 0, 45, "view;relaxation;photography;family", 1, "Kaleici", "Muratpasa", "Small marina below the cliffs with cafes and boats", "Free", None, None, "Sygic"),
+    ("Lower Duden Waterfall", "attraction", 36.8508, 30.7834, 50, 60, "nature;view;family;photography", 1, "Lara", "Muratpasa", "Waterfall falling into the sea at the Lara coast", "Park fee estimated", None, None, "Sygic"),
+    ("Konyaalti Beach", "attraction", 36.87228, 30.65654, 0, 120, "nature;relaxation;family;beach", 1, "Konyaalti", "Konyaalti", "Long pebble beach with mountain backdrop", "Free public access", None, None, "Sygic"),
+    ("Perge Ancient City", "attraction", 36.9649, 30.8539, 330, 120, "history;architecture;culture", 2, "Aksu", "Aksu", "Roman city with stadium and colonnaded street", "About EUR 6 per secondary source; verify", None, None, "Sygic"),
+    ("Old Harbour Boat Tour", "entertainment", 36.8844, 30.7021, 500, 120, "boat;view;relaxation;family;nature", 2, "Kaleici", "Muratpasa", "Boat trip along the cliffs and waterfalls from the old harbour", "Typical tour price estimated", None, None, "Sygic (old harbour)"),
+    ("Mermerli Restaurant", "restaurant", 36.883188, 30.70287, 1100, 75, "restaurant;turkish;seafood;view;dinner", 3, "Kaleici", "Muratpasa", "Old harbour terrace restaurant with sea views", "Estimated; Google price level high", 3.5, 1004, "Google Maps via Wanderlog"),
+    ("Parlak Restaurant", "restaurant", 36.887729, 30.70533, 650, 60, "restaurant;turkish;grill;chicken;lunch;family", 2, "Kaleici", "Muratpasa", "Grilled chicken and meats in a courtyard in the old town", "Estimated", 4.3, 1921, "Google Maps via Wanderlog"),
+    ("7 Mehmet Restaurant", "restaurant", 36.881119, 30.663286, 1300, 75, "restaurant;turkish;seafood;steak;fine_dining;family", 4, "Konyaalti", "Muratpasa", "Large Turkish and seafood restaurant in the Ataturk Culture Park", "Estimated; Google price level high", 4.1, 11163, "Google Maps via Wanderlog"),
+    ("Vanilla Restaurant", "restaurant", 36.883462, 30.706632, 1100, 75, "restaurant;international;turkish;dinner", 4, "Kaleici", "Muratpasa", "Modern international and Turkish dishes in the old town", "Estimated; Google price level high", 4.5, 1267, "Google Maps via Wanderlog"),
+    ("Balikci Meyhanesi Kaleici", "restaurant", 36.882825, 30.704581, 1100, 75, "restaurant;seafood;meyhane;turkish;dinner", 3, "Kaleici", "Muratpasa", "Fish and meze restaurant near the old harbour", "Estimated", 4.8, 5793, "Google Maps via Wanderlog"),
+    ("Grand Friends Fish and Steak", "restaurant", 36.885133, 30.704321, 1000, 75, "restaurant;seafood;steak;turkish", 3, "Kaleici", "Muratpasa", "Seafood and steaks with vegetarian options", "Estimated", 4.7, 3082, "Google Maps via Wanderlog"),
+    ("Konyaalti Balikcisi", "restaurant", 36.875338, 30.653758, 900, 75, "restaurant;seafood;turkish;dinner", 3, "Konyaalti", "Konyaalti", "Seafood restaurant near Konyaalti beach", "Estimated", 4.4, 801, "Google Maps via Wanderlog"),
+    ("Hasan Antalya Restaurant", "restaurant", 36.887446, 30.705336, 800, 60, "restaurant;turkish;lunch", 3, "Kaleici", "Muratpasa", "Turkish dishes in the Zincirli Han courtyard", "Estimated", 4.1, 746, "Google Maps via Wanderlog"),
+    ("Seraser Fine Dining", "restaurant", 36.887275, 30.705714, 2000, 90, "restaurant;fine_dining;turkish;dinner", 4, "Kaleici", "Muratpasa", "Upscale dinner in a restored Kaleici mansion", "Estimated", None, None, "turkeytravelplanner map link"),
+]
