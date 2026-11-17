@@ -1,24 +1,12 @@
-from flask import Flask, render_template, request
+from flask import Flask, redirect, request, url_for
 
-from budget import calculate_budget
+from editing import apply_action, build_itinerary, parse_state
 from itinerary import generate_itinerary
-from validation import DESTINATIONS, INTERESTS, validate_trip
+from pages import render_form, render_plan
+from replacing import apply_replace, start_choosing
+from validation import validate_trip
 
 app = Flask(__name__)
-
-
-def render_form(values, selected, errors, status=200):
-    return (
-        render_template(
-            "index.html",
-            destinations=DESTINATIONS,
-            interests=INTERESTS,
-            values=values,
-            selected=selected,
-            errors=errors,
-        ),
-        status,
-    )
 
 
 @app.route("/")
@@ -31,10 +19,23 @@ def plan():
     data, errors = validate_trip(request.form)
     if errors:
         return render_form(request.form, request.form.getlist("interests"), errors, 400)
+    return render_plan(data, generate_itinerary(data))
 
-    itinerary = generate_itinerary(data)
-    budget = calculate_budget(itinerary, data)
-    return render_template("plan.html", trip=data, itinerary=itinerary, budget=budget)
+
+@app.route("/edit", methods=["POST"])
+def edit():
+    state = parse_state(request.form.get("state", ""))
+    if state is None:
+        return redirect(url_for("home"))
+    action = request.form.get("action", "")
+    choosing = None
+    if action.startswith("choose:"):
+        choosing = start_choosing(state, action)
+    elif action.startswith("replace:"):
+        apply_replace(state, action)
+    else:
+        apply_action(state, action)
+    return render_plan(state["trip"], build_itinerary(state), choosing)
 
 
 if __name__ == "__main__":

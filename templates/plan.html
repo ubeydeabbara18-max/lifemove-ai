@@ -21,35 +21,7 @@
 </p>
 {% endif %}
 
-<section class="budget {% if budget.over_budget %}over{% else %}ok{% endif %}">
-  <h2>Estimated cost</h2>
-  <table class="cost-table">
-    <tr><td>Activities and entrance fees</td><td>{{ "{:,.0f}".format(budget.totals.activities) }} TL</td></tr>
-    <tr><td>Food (planned lunch and dinner)</td><td>{{ "{:,.0f}".format(budget.totals.food) }} TL</td></tr>
-    <tr><td>Public transport</td><td>{{ "{:,.0f}".format(budget.totals.transport) }} TL</td></tr>
-    <tr class="total"><td>Total for {{ trip.travelers }} traveler(s)</td><td>{{ "{:,.0f}".format(budget.totals.total) }} TL</td></tr>
-    <tr><td>Your budget</td><td>{{ "{:,.0f}".format(budget.budget) }} TL</td></tr>
-  </table>
-
-  {% if budget.over_budget %}
-  <p class="warn">
-    Warning: the estimated total is over your budget by
-    {{ "{:,.0f}".format(-budget.difference) }} TL.
-    Try fewer paid attractions, or increase your budget.
-  </p>
-  {% else %}
-  <p class="good">
-    The estimated total is within your budget. About
-    {{ "{:,.0f}".format(budget.difference) }} TL left.
-  </p>
-  {% endif %}
-  <p class="cost-note">
-    Estimates only. Public transport uses {{ budget.transit_fare }} TL per ride
-    (Istanbulkart full fare, valid from {{ budget.fare_valid_from }}); ferry fares are not included.
-    Breakfast, shopping, and getting to and from your hotel are not included.
-    Actual prices may differ.
-  </p>
-</section>
+{% include "_budget.html" %}
 
 <div class="legend">
   {% for day in itinerary %}
@@ -62,43 +34,16 @@
 <div id="map"></div>
 <p class="map-note">Lines connect the stops of each day in order. They are straight lines, not real routes.</p>
 
+<p class="edit-help">Use the buttons next to each stop: move it up or down, replace it, or remove it.</p>
+
+<form method="post" action="{{ url_for('edit') }}">
+<input type="hidden" name="state" value='{{ state | tojson }}'>
 {% for day in itinerary %}
 {% set d = loop.index0 %}
 {% set cost = budget.days[d] %}
-<section class="day">
-  <h2>Day {{ day.day }}</h2>
-  <ul class="stops">
-    {% for stop in day.stops %}
-    {% if stop.travel_from_previous %}
-    <li class="travel">
-      {{ stop.travel_from_previous.mode | capitalize }} &middot;
-      {{ stop.travel_from_previous.minutes }} min
-      ({{ stop.travel_from_previous.km }} km)
-    </li>
-    {% endif %}
-    <li class="stop" data-key="{{ d }}-{{ loop.index0 }}">
-      <span class="num">{{ loop.index }}</span>
-      <div class="stop-body">
-        <div class="time">{{ stop.start }} - {{ stop.end }}</div>
-        <div class="name">
-          {{ stop.name }}
-          <span class="tag">{{ stop.category | capitalize }}</span>
-        </div>
-        <div class="meta">
-          {{ stop.area }} &middot;
-          {% if stop.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(stop.price_tl) }} TL per person{% endif %}
-        </div>
-        <div class="desc">{{ stop.description }}</div>
-      </div>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="day-travel">
-    Estimated travel time: {{ day.travel_minutes }} min &middot;
-    Estimated cost for the day: {{ "{:,.0f}".format(cost.total) }} TL
-  </p>
-</section>
+{% include "_day.html" %}
 {% endfor %}
+</form>
 
 <a href="{{ url_for('home') }}" class="btn secondary">Plan another trip</a>
 {% endblock %}

@@ -1,0 +1,20 @@
+<li class="options">
+  <strong>Replace with:</strong>
+  {% if not choosing.options %}
+  <p class="empty-day">No other suitable places found nearby.</p>
+  {% endif %}
+  {% for opt in choosing.options %}
+  <div class="option">
+    <div>
+      <span class="name">{{ opt.name }}</span> <span class="tag">{{ opt.category | capitalize }}</span><br>
+      <span class="meta">
+        {{ opt.area }} &middot;
+        {% if opt.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(opt.price_tl) }} TL per person{% endif %}
+        &middot; {{ opt.distance_km }} km away
+      </span>
+    </div>
+    <button type="submit" name="action" value="replace:{{ d }}:{{ i }}:{{ opt.id }}" formaction="{{ url }}" class="use-btn">Use</button>
+  </div>
+  {% endfor %}
+  <button type="submit" name="action" value="cancel:0:0" formaction="{{ url }}" class="cancel-btn">Cancel</button>
+</li>

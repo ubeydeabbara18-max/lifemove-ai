@@ -1,0 +1,36 @@
+<section class="budget {% if budget.over_budget %}over{% else %}ok{% endif %}">
+  <h2>Estimated cost</h2>
+  <table class="cost-table">
+    <tr><td>Activities and entrance fees</td><td>{{ "{:,.0f}".format(budget.totals.activities) }} TL</td></tr>
+    <tr><td>Food (planned lunch and dinner)</td><td>{{ "{:,.0f}".format(budget.totals.food) }} TL</td></tr>
+    <tr><td>Public transport</td><td>{{ "{:,.0f}".format(budget.totals.transport) }} TL</td></tr>
+    <tr class="total"><td>Total for {{ trip.travelers }} traveler(s)</td><td>{{ "{:,.0f}".format(budget.totals.total) }} TL</td></tr>
+    <tr><td>Your budget</td><td>{{ "{:,.0f}".format(budget.budget) }} TL</td></tr>
+  </table>
+
+  {% if budget.over_budget %}
+  {% set t = budget.totals %}
+  <p class="warn">
+    Warning: the estimated total is over your budget by
+    {{ "{:,.0f}".format(-budget.difference) }} TL.
+    {% if t.food >= t.activities and t.food >= t.transport %}
+    Food is the biggest cost. Remove or replace a meal below, or increase your budget.
+    {% elif t.activities >= t.transport %}
+    Paid attractions are the biggest cost. Remove or replace one below, or increase your budget.
+    {% else %}
+    Public transport is the biggest cost. Remove far-away stops below, or increase your budget.
+    {% endif %}
+  </p>
+  {% else %}
+  <p class="good">
+    The estimated total is within your budget. About
+    {{ "{:,.0f}".format(budget.difference) }} TL left.
+  </p>
+  {% endif %}
+  <p class="cost-note">
+    Estimates only. Public transport uses {{ budget.transit_fare }} TL per ride
+    (Istanbulkart full fare, valid from {{ budget.fare_valid_from }}); ferry fares are not included.
+    Breakfast, shopping, and getting to and from your hotel are not included.
+    Actual prices may differ.
+  </p>
+</section>

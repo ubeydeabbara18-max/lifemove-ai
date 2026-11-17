@@ -1,0 +1,44 @@
+<section class="day" id="day-{{ day.day }}">
+  <h2>Day {{ day.day }}</h2>
+  {% if not day.stops %}
+  <p class="empty-day">No stops left on this day.</p>
+  {% endif %}
+  <ul class="stops">
+    {% for stop in day.stops %}
+    {% set i = loop.index0 %}
+    {% set url = url_for('edit') ~ '#day-' ~ day.day %}
+    {% if stop.travel_from_previous %}
+    <li class="travel">
+      {{ stop.travel_from_previous.mode | capitalize }} &middot;
+      {{ stop.travel_from_previous.minutes }} min
+      ({{ stop.travel_from_previous.km }} km)
+    </li>
+    {% endif %}
+    <li class="stop" data-key="{{ d }}-{{ i }}">
+      <span class="num">{{ loop.index }}</span>
+      <div class="stop-body">
+        <div class="time">{{ stop.start }} - {{ stop.end }}</div>
+        <div class="name">{{ stop.name }} <span class="tag">{{ stop.category | capitalize }}</span></div>
+        <div class="meta">
+          {{ stop.area }} &middot;
+          {% if stop.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(stop.price_tl) }} TL per person{% endif %}
+        </div>
+        <div class="desc">{{ stop.description }}</div>
+      </div>
+      <div class="stop-actions">
+        {% if not loop.first %}<button type="submit" name="action" value="up:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Move up">&uarr;</button>{% endif %}
+        {% if not loop.last %}<button type="submit" name="action" value="down:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Move down">&darr;</button>{% endif %}
+        <button type="submit" name="action" value="choose:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Replace with another place">&#8644;</button>
+        <button type="submit" name="action" value="remove:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn remove" title="Remove this stop">&times;</button>
+      </div>
+    </li>
+    {% if choosing and choosing.day == d and choosing.index == i %}
+    {% include "_options.html" %}
+    {% endif %}
+    {% endfor %}
+  </ul>
+  <p class="day-travel">
+    Estimated travel time: {{ day.travel_minutes }} min &middot;
+    Estimated cost for the day: {{ "{:,.0f}".format(cost.total) }} TL
+  </p>
+</section>
