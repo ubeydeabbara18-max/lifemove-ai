@@ -1,3 +1,4 @@
+import math
 DESTINATIONS = ["Istanbul"]
 
 # (value stored in the database tags, label shown to the user)
@@ -28,10 +29,10 @@ def _to_int(text):
 
 def _to_float(text):
     try:
-        return float(text)
+        number = float(text)
     except (TypeError, ValueError):
         return None
-
+    return number if math.isfinite(number) else None
 
 def validate_trip(form):
     """Check the trip form. Returns (clean_data, errors)."""
