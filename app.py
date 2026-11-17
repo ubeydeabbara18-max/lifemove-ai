@@ -1,12 +1,14 @@
 from flask import Flask, redirect, request, url_for
 
 from editing import apply_action, build_itinerary, parse_state
+from info import register_info_pages
 from itinerary import generate_itinerary
 from pages import render_form, render_plan
 from replacing import apply_replace, start_choosing
 from validation import validate_trip
 
 app = Flask(__name__)
+register_info_pages(app)
 
 
 @app.route("/")

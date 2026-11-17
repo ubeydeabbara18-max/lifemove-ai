@@ -166,3 +166,7 @@ input[type="number"], select {
   cursor: pointer;
 }
 .cancel-btn { background: #fff; color: #52606d; border-color: #cbd2d9; margin-top: 8px; }
+.info-page { max-width: 720px; }
+.info-page h2 { margin-top: 24px; font-size: 1.15rem; }
+.info-page li { margin-bottom: 8px; line-height: 1.5; }
+.error-code { color: #7b8794; font-size: 0.9rem; }
