@@ -151,6 +151,7 @@ TEXT = {
         "d_reviews": "{n} reviews",
         "d_price": "Price level",
         "d_topics": "Good for",
+        "btn_pdf": "Download plan (PDF)",
     },
     "tr": {
         "language": "Dil",
@@ -298,6 +299,7 @@ TEXT = {
         "d_reviews": "{n} yorum",
         "d_price": "Fiyat düzeyi",
         "d_topics": "Uygun olduğu ilgi alanları",
+        "btn_pdf": "Planı indir (PDF)",
     },
     "ar": {
         "language": "اللغة",
@@ -445,5 +447,6 @@ TEXT = {
         "d_reviews": "{n} مراجعة",
         "d_price": "مستوى السعر",
         "d_topics": "مناسب لاهتمامات",
+        "btn_pdf": "تنزيل الخطة (PDF)",
     },
 }

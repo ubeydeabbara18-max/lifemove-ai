@@ -174,3 +174,44 @@ def test_stop_details_are_translated(code, word):
 def test_no_zero_minute_travel_lines():
     html = app.test_client().post("/plan", data=PLAN_FORM).get_data(as_text=True)
     assert "0 min (0.0 km)" not in html
+
+
+@pytest.mark.parametrize("code,word", [("en", "Download plan (PDF)"), ("tr", "Planı indir (PDF)"), ("ar", "تنزيل الخطة (PDF)")])
+def test_plan_page_has_pdf_button(code, word):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert 'id="pdf-btn"' in html and word in html
+
+
+def test_home_page_has_no_pdf_button():
+    assert 'id="pdf-btn"' not in app.test_client().get("/").get_data(as_text=True)
+
+
+def _state_of(client):
+    import html
+    page = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    return html.unescape(re.search(r"name=\"state\" value='(.*?)'", page).group(1))
+
+
+@pytest.mark.parametrize("code", ["en", "tr", "ar"])
+def test_pdf_download_works_in_every_language(code):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    response = client.post("/pdf", data={"state": _state_of(client)})
+    assert response.status_code == 200
+    assert response.headers["Content-Type"] == "application/pdf"
+    assert "attachment" in response.headers["Content-Disposition"]
+    assert response.data.startswith(b"%PDF") and len(response.data) > 5000
+
+
+def test_pdf_without_a_plan_goes_back_home():
+    response = app.test_client().post("/pdf", data={})
+    assert response.status_code == 302
+
+
+def test_arabic_letters_are_joined_for_the_pdf():
+    from arabic_text import shape, visual
+    assert shape("بي") == "ﺑﻲ"          # beginning form + final form
+    assert shape("لا") == "ﻻ"                # lam-alef ligature
+    assert visual("abc 12") == "abc 12"           # Latin text keeps its order

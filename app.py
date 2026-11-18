@@ -4,7 +4,8 @@ from editing import apply_action, build_itinerary, parse_state
 from i18n import LANGUAGES, register_language, safe_next, set_language_cookie
 from info import register_info_pages
 from itinerary import generate_itinerary
-from pages import render_form, render_plan
+from budget import calculate_budget
+from pages import prepare_plan, render_form, render_plan
 from replacing import apply_replace, start_choosing
 from validation import validate_trip
 
@@ -40,6 +41,24 @@ def edit():
     else:
         apply_action(state, action)
     return render_plan(state["trip"], build_itinerary(state), choosing)
+
+
+@app.route("/pdf", methods=["POST"])
+def pdf():
+    """Download the current plan as a PDF file."""
+    state = parse_state(request.form.get("state", ""))
+    if state is None:
+        return redirect(url_for("home"))
+    from pdf_export import build_pdf  # imported here so the rest of the site works without reportlab
+
+    trip, itinerary = state["trip"], build_itinerary(state)
+    ai = prepare_plan(trip, itinerary)
+    data = build_pdf(trip, itinerary, calculate_budget(itinerary, trip), ai)
+    response = make_response(data)
+    response.headers["Content-Type"] = "application/pdf"
+    response.headers["Content-Disposition"] = 'attachment; filename="lifemove-plan-{}.pdf"'.format(
+        trip["destination"].lower())
+    return response
 
 
 @app.route("/language", methods=["POST"])

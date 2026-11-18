@@ -480,3 +480,23 @@ input[type="number"]:focus, select:focus { outline: 3px solid #bcd0ff; border-co
 .more dd { margin: 0; }
 .more .faint { color: #b9c7d3; }
 .more .chips .tag { margin-inline: 0 6px; }
+
+/* ---------- PDF download button and print layout ---------- */
+.plan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; font-size: 11pt; }
+  .site-header, .legend, #map, .map-note, .edit-help, .stop-actions, .plan-actions,
+  .more summary, .options, .site-footer a { display: none !important; }
+  .container, .container:has(#map) {
+    max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+  }
+  .budget, .ai-note-card, .stop, .travel, .more dl { break-inside: avoid; }
+  .day h2 { break-after: avoid; }
+  .stop:hover { background: none; }
+  .budget, .ai-note-card, .more dl, .num, .tag, .meter span {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .site-footer { margin: 16px 0 0; padding: 0; }
+}

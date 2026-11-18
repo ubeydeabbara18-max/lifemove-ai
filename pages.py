@@ -46,7 +46,8 @@ def render_form(values, selected, errors, status=200):
     )
 
 
-def render_plan(trip, itinerary, choosing=None):
+def prepare_plan(trip, itinerary):
+    """Add the text each stop needs (reason, description, topics) and the AI summary."""
     for day in itinerary:
         for stop in day["stops"]:
             stop["why"] = why_text(stop, trip)
@@ -55,7 +56,11 @@ def render_plan(trip, itinerary, choosing=None):
     stops = [s for day in itinerary for s in day["stops"]]
     wanted = set(trip["interests"])
     matching = sum(1 for s in stops if place_tags(s) & wanted)
-    ai = {"match": 100 * matching // len(stops) if stops else 0, "weights": WEIGHTS}
+    return {"match": 100 * matching // len(stops) if stops else 0, "weights": WEIGHTS}
+
+
+def render_plan(trip, itinerary, choosing=None):
+    ai = prepare_plan(trip, itinerary)
     return render_template(
         "plan.html",
         ai=ai,

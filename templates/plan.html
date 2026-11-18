@@ -42,7 +42,7 @@
 
 <p class="edit-help">{{ t('edit_help') }}</p>
 
-<form method="post" action="{{ url_for('edit') }}">
+<form method="post" action="{{ url_for('edit') }}" id="plan-form">
 <input type="hidden" name="state" value='{{ state | tojson }}'>
 {% for day in itinerary %}
 {% set d = loop.index0 %}
@@ -51,7 +51,10 @@
 {% endfor %}
 </form>
 
-<a href="{{ url_for('home') }}" class="btn secondary">{{ t('btn_plan_another') }}</a>
+<div class="plan-actions">
+  <button type="submit" class="btn" id="pdf-btn" form="plan-form" formaction="{{ url_for('pdf') }}">{{ t('btn_pdf') }}</button>
+  <a href="{{ url_for('home') }}" class="btn secondary">{{ t('btn_plan_another') }}</a>
+</div>
 {% endblock %}
 
 {% block scripts %}
