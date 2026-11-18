@@ -1,7 +1,7 @@
 <section class="day" id="day-{{ day.day }}">
-  <h2>Day {{ day.day }}</h2>
+  <h2>{{ t('day_n', n=day.day) }}</h2>
   {% if not day.stops %}
-  <p class="empty-day">No stops left on this day.</p>
+  <p class="empty-day">{{ t('no_stops') }}</p>
   {% endif %}
   <ul class="stops">
     {% for stop in day.stops %}
@@ -9,28 +9,27 @@
     {% set url = url_for('edit') ~ '#day-' ~ day.day %}
     {% if stop.travel_from_previous %}
     <li class="travel">
-      {{ stop.travel_from_previous.mode | capitalize }} &middot;
-      {{ stop.travel_from_previous.minutes }} min
-      ({{ stop.travel_from_previous.km }} km)
+      {{ t('travel_line', mode=t('mode_' ~ stop.travel_from_previous.mode),
+           minutes=stop.travel_from_previous.minutes, km=stop.travel_from_previous.km) }}
     </li>
     {% endif %}
     <li class="stop" data-key="{{ d }}-{{ i }}">
       <span class="num">{{ loop.index }}</span>
       <div class="stop-body">
-        <div class="time">{{ stop.start }} - {{ stop.end }}</div>
-        <div class="name">{{ stop.name }} <span class="tag">{{ stop.category | capitalize }}</span></div>
+        <div class="time"><bdi dir="ltr">{{ stop.start }} - {{ stop.end }}</bdi></div>
+        <div class="name">{{ stop.name }} <span class="tag">{{ t('cat_' ~ stop.category) }}</span></div>
         <div class="meta">
           {{ stop.area }} &middot;
-          {% if stop.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(stop.price_tl) }} TL per person{% endif %}
+          {% if stop.price_tl == 0 %}{{ t('free') }}{% else %}{{ t('per_person', price="{:,.0f}".format(stop.price_tl)) }}{% endif %}
         </div>
         <div class="desc">{{ stop.description }}</div>
-        {% if stop.why %}<div class="why">Why: {{ stop.why }}</div>{% endif %}
+        {% if stop.why %}<div class="why">{{ t('why_label') }} {{ stop.why }}</div>{% endif %}
       </div>
       <div class="stop-actions">
-        {% if not loop.first %}<button type="submit" name="action" value="up:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Move up">&uarr;</button>{% endif %}
-        {% if not loop.last %}<button type="submit" name="action" value="down:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Move down">&darr;</button>{% endif %}
-        <button type="submit" name="action" value="choose:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="Replace with another place">&#8644;</button>
-        <button type="submit" name="action" value="remove:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn remove" title="Remove this stop">&times;</button>
+        {% if not loop.first %}<button type="submit" name="action" value="up:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="{{ t('title_up') }}">&uarr;</button>{% endif %}
+        {% if not loop.last %}<button type="submit" name="action" value="down:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="{{ t('title_down') }}">&darr;</button>{% endif %}
+        <button type="submit" name="action" value="choose:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="{{ t('title_replace') }}">&#8644;</button>
+        <button type="submit" name="action" value="remove:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn remove" title="{{ t('title_remove') }}">&times;</button>
       </div>
     </li>
     {% if choosing and choosing.day == d and choosing.index == i %}
@@ -39,7 +38,6 @@
     {% endfor %}
   </ul>
   <p class="day-travel">
-    Estimated travel time: {{ day.travel_minutes }} min &middot;
-    Estimated cost for the day: {{ "{:,.0f}".format(cost.total) }} TL
+    {{ t('day_footer', minutes=day.travel_minutes, cost="{:,.0f}".format(cost.total)) }}
   </p>
 </section>

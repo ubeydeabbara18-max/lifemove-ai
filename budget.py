@@ -4,9 +4,9 @@ SETTINGS_PATH = "data/transport_settings.json"
 FALLBACK_FARE_TL = 46.20  # used only if the settings file is missing
 
 # Transport estimate for the city other than Istanbul (Istanbul uses the settings file).
-# This fare is an estimate: secondary sources disagree, so it is marked as not verified.
+# These fares are estimates: secondary sources disagree, so they are marked as not verified.
 OTHER_CITIES = {
-    "Antalya": {"fare": 45.00, "label": "Antalya tram and bus, estimate", "valid_from": ""},
+    "Antalya": {"fare": 45.00, "label": "fare_antalya", "valid_from": ""},
 }
 
 
@@ -24,11 +24,11 @@ TRANSIT_FARE_TL, FARE_VALID_FROM = load_transit_fare()
 
 
 def transit_info(city):
-    """Fare per ride, label, valid-from date and whether the fare is verified."""
+    """Fare per ride, label (a translation key), valid-from date and whether it is verified."""
     if city in OTHER_CITIES:
         info = OTHER_CITIES[city]
         return info["fare"], info["label"], info["valid_from"], False
-    return TRANSIT_FARE_TL, "Istanbulkart full fare", FARE_VALID_FROM, bool(FARE_VALID_FROM)
+    return TRANSIT_FARE_TL, "fare_istanbulkart", FARE_VALID_FROM, bool(FARE_VALID_FROM)
 
 
 def calculate_budget(itinerary, trip):
@@ -86,11 +86,11 @@ if __name__ == "__main__":
             "budget": 20000, "interests": ["history", "food"]}
     result = calculate_budget(generate_itinerary(trip), trip)
     for i, d in enumerate(result["days"], start=1):
-        print(f"Day {i}: activities {d['activities']:.0f}, food {d['food']:.0f}, - budget.py:89"
+        print(f"Day {i}: activities {d['activities']:.0f}, food {d['food']:.0f}, "
               f"transport {d['transport']:.0f}, total {d['total']:.0f} TL")
     t = result["totals"]
-    print(f"TOTAL: {t['total']:.0f} TL for {trip['travelers']} travelers - budget.py:92"
+    print(f"TOTAL: {t['total']:.0f} TL for {trip['travelers']} travelers "
           f"({result['per_person']:.0f} TL per person)")
-    print(f"Transit fare used: {result['transit_fare']} TL (valid from {result['fare_valid_from']}) - budget.py:94")
-    print(f"Budget: {trip['budget']} TL, over budget: {result['over_budget']}, - budget.py:95"
+    print(f"Transit fare used: {result['transit_fare']} TL (valid from {result['fare_valid_from']})")
+    print(f"Budget: {trip['budget']} TL, over budget: {result['over_budget']}, "
           f"difference: {result['difference']:.0f} TL")

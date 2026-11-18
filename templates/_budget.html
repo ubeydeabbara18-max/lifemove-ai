@@ -1,37 +1,36 @@
+{% set tot = budget.totals %}
 <section class="budget {% if budget.over_budget %}over{% else %}ok{% endif %}">
-  <h2>Estimated cost</h2>
+  <h2>{{ t('b_title') }}</h2>
   <table class="cost-table">
-    <tr><td>Activities and entrance fees</td><td>{{ "{:,.0f}".format(budget.totals.activities) }} TL</td></tr>
-    <tr><td>Food (planned lunch and dinner)</td><td>{{ "{:,.0f}".format(budget.totals.food) }} TL</td></tr>
-    <tr><td>Public transport</td><td>{{ "{:,.0f}".format(budget.totals.transport) }} TL</td></tr>
-    <tr class="total"><td>Total for {{ trip.travelers }} traveler(s)</td><td>{{ "{:,.0f}".format(budget.totals.total) }} TL</td></tr>
-    <tr><td>Your budget</td><td>{{ "{:,.0f}".format(budget.budget) }} TL</td></tr>
+    <tr><td>{{ t('b_activities') }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(tot.activities) }} TL</bdi></td></tr>
+    <tr><td>{{ t('b_food') }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(tot.food) }} TL</bdi></td></tr>
+    <tr><td>{{ t('b_transport') }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(tot.transport) }} TL</bdi></td></tr>
+    <tr class="total"><td>{{ t('b_total', n=trip.travelers) }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(tot.total) }} TL</bdi></td></tr>
+    <tr><td>{{ t('b_budget') }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(budget.budget) }} TL</bdi></td></tr>
   </table>
 
   {% if budget.over_budget %}
-  {% set t = budget.totals %}
   <p class="warn">
-    Warning: the estimated total is over your budget by
-    {{ "{:,.0f}".format(-budget.difference) }} TL.
-    {% if t.food >= t.activities and t.food >= t.transport %}
-    Food is the biggest cost. Remove or replace a meal below, or increase your budget.
-    {% elif t.activities >= t.transport %}
-    Paid attractions are the biggest cost. Remove or replace one below, or increase your budget.
+    {{ t('b_over', amount="{:,.0f}".format(-budget.difference)) }}
+    {% if tot.food >= tot.activities and tot.food >= tot.transport %}
+    {{ t('b_hint_food') }}
+    {% elif tot.activities >= tot.transport %}
+    {{ t('b_hint_activities') }}
     {% else %}
-    Public transport is the biggest cost. Remove far-away stops below, or increase your budget.
+    {{ t('b_hint_transport') }}
     {% endif %}
   </p>
   {% else %}
   <p class="good">
-    The estimated total is within your budget. About
-    {{ "{:,.0f}".format(budget.difference) }} TL left.
+    {{ t('b_ok', amount="{:,.0f}".format(budget.difference)) }}
   </p>
   {% endif %}
   <p class="cost-note">
-    Estimates only. Public transport uses {{ budget.transit_fare }} TL per ride per person
-    ({{ budget.fare_label }}{% if budget.fare_valid_from %}, valid from {{ budget.fare_valid_from }}{% endif %}){% if not budget.fare_verified %}; this fare is not verified{% endif %}.
-    Ferries, long taxi rides and tours are not included.
-    Breakfast, shopping, and getting to and from your hotel are not included.
-    Actual prices may differ.
+    {{ t('b_note_1',
+         fare=budget.transit_fare,
+         label=t(budget.fare_label),
+         valid=(t('b_valid_from', date=budget.fare_valid_from) if budget.fare_valid_from else ''),
+         unverified=('' if budget.fare_verified else t('b_unverified'))) }}
+    {{ t('b_note_2') }}
   </p>
 </section>

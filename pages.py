@@ -5,6 +5,7 @@ from budget import calculate_budget
 from editing import state_from_itinerary
 from explain import why_text
 from i18n import t
+from place_text import describe
 from validation import DESTINATIONS, INTERESTS
 
 
@@ -38,6 +39,7 @@ def render_plan(trip, itinerary, choosing=None):
     for day in itinerary:
         for stop in day["stops"]:
             stop["why"] = why_text(stop, trip)
+            stop["description"] = describe(stop)
     return render_template(
         "plan.html",
         trip=trip,

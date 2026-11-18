@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}Your {{ trip.destination }} plan{% endblock %}
+{% block title %}{{ t('plan_tab', city=t('city_' ~ trip.destination)) }}{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 
 {% block content %}
-<h1>Your trip to {{ trip.destination }}</h1>
+{% set interest_names = [] %}
+{% for i in trip.interests %}{% set _ = interest_names.append(t('interest_' ~ i)) %}{% endfor %}
+<h1>{{ t('plan_title', city=t('city_' ~ trip.destination)) }}</h1>
 <p class="summary">
-  {{ trip.days }} day(s) &middot; {{ trip.travelers }} traveler(s) &middot;
-  Budget: {{ "{:,.0f}".format(trip.budget) }} TL &middot;
-  Interests: {{ trip.interests | join(", ") }}
+  {{ t('plan_summary', days=trip.days, travelers=trip.travelers,
+       budget="{:,.0f}".format(trip.budget), interests=interest_names | join(t('join_sep'))) }}
 </p>
 
 {% if itinerary | length < trip.days %}
 <p class="notice">
-  We could only build {{ itinerary | length }} day(s) from the available places
-  (you asked for {{ trip.days }}).
+  {{ t('plan_notice_short', built=itinerary | length, asked=trip.days) }}
 </p>
 {% endif %}
 
@@ -26,15 +26,15 @@
 <div class="legend">
   {% for day in itinerary %}
   <span class="legend-item">
-    <span class="dot" data-day="{{ loop.index0 }}"></span> Day {{ day.day }}
+    <span class="dot" data-day="{{ loop.index0 }}"></span> {{ t('day_n', n=day.day) }}
   </span>
   {% endfor %}
 </div>
 
 <div id="map"></div>
-<p class="map-note">Lines connect the stops of each day in order. They are straight lines, not real routes.</p>
+<p class="map-note">{{ t('map_note') }}</p>
 
-<p class="edit-help">Use the buttons next to each stop: move it up or down, replace it, or remove it.</p>
+<p class="edit-help">{{ t('edit_help') }}</p>
 
 <form method="post" action="{{ url_for('edit') }}">
 <input type="hidden" name="state" value='{{ state | tojson }}'>
@@ -45,11 +45,17 @@
 {% endfor %}
 </form>
 
-<a href="{{ url_for('home') }}" class="btn secondary">Plan another trip</a>
+<a href="{{ url_for('home') }}" class="btn secondary">{{ t('btn_plan_another') }}</a>
 {% endblock %}
 
 {% block scripts %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>window.ITINERARY = {{ itinerary | tojson }};</script>
+<script>
+window.ITINERARY = {{ itinerary | tojson }};
+window.I18N_MAP = {
+  free: {{ t('free') | tojson }},
+  perPerson: {{ t('per_person') | tojson }}
+};
+</script>
 <script src="{{ url_for('static', filename='js/map.js') }}"></script>
 {% endblock %}

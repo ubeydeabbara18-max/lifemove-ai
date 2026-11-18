@@ -1,20 +1,20 @@
 <li class="options">
-  <strong>Replace with:</strong>
+  <strong>{{ t('opt_replace_with') }}</strong>
   {% if not choosing.options %}
-  <p class="empty-day">No other suitable places found nearby.</p>
+  <p class="empty-day">{{ t('opt_none') }}</p>
   {% endif %}
   {% for opt in choosing.options %}
   <div class="option">
     <div>
-      <span class="name">{{ opt.name }}</span> <span class="tag">{{ opt.category | capitalize }}</span><br>
+      <span class="name">{{ opt.name }}</span> <span class="tag">{{ t('cat_' ~ opt.category) }}</span><br>
       <span class="meta">
         {{ opt.area }} &middot;
-        {% if opt.price_tl == 0 %}Free{% else %}{{ "{:,.0f}".format(opt.price_tl) }} TL per person{% endif %}
-        &middot; {{ opt.distance_km }} km away
+        {% if opt.price_tl == 0 %}{{ t('free') }}{% else %}{{ t('per_person', price="{:,.0f}".format(opt.price_tl)) }}{% endif %}
+        &middot; {{ t('opt_km', km=opt.distance_km) }}
       </span>
     </div>
-    <button type="submit" name="action" value="replace:{{ d }}:{{ i }}:{{ opt.id }}" formaction="{{ url }}" class="use-btn">Use</button>
+    <button type="submit" name="action" value="replace:{{ d }}:{{ i }}:{{ opt.id }}" formaction="{{ url }}" class="use-btn">{{ t('opt_use') }}</button>
   </div>
   {% endfor %}
-  <button type="submit" name="action" value="cancel:0:0" formaction="{{ url }}" class="cancel-btn">Cancel</button>
+  <button type="submit" name="action" value="cancel:0:0" formaction="{{ url }}" class="cancel-btn">{{ t('opt_cancel') }}</button>
 </li>

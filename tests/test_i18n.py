@@ -70,7 +70,7 @@ def test_error_page_is_translated():
     client.set_cookie("lang", "tr")
     r = client.get("/no-such-page")
     assert r.status_code == 404 and "Sayfa bulunamadı" in r.get_data(as_text=True)
-    
+
 
 def test_form_is_translated():
     client = app.test_client()
@@ -97,3 +97,41 @@ def test_every_key_used_in_templates_and_validation_exists():
     used |= set(regex.findall(r'"(err_\w+)"', open("validation.py", encoding="utf-8").read()))
     assert used, "no keys found"
     assert not used - set(TEXT["en"]), used - set(TEXT["en"])
+
+
+def test_every_place_has_a_turkish_and_arabic_description():
+    import csv
+    from place_text import DESCRIPTIONS
+    with open("data/places.csv", newline="", encoding="utf-8-sig") as f:
+        names = {row["name"] for row in csv.DictReader(f)}
+    assert names == set(DESCRIPTIONS)
+    assert all(tr.strip() and ar.strip() for tr, ar in DESCRIPTIONS.values())
+
+
+@pytest.mark.parametrize("code,cost,desc", [
+    ("tr", "Tahmini maliyet", "Eski şehrin girişinde"),
+    ("ar", "التكلفة المقدّرة", "بوابة رومانية"),
+])
+def test_plan_page_is_translated(code, cost, desc):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert cost in html and desc in html
+    assert "Hadrian" in html and "Kaleici Old Town" in html   # names are not translated
+    assert "Estimated cost" not in html and "Why:" not in html
+
+
+def test_plan_page_in_english_is_unchanged():
+    html = app.test_client().post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert "Estimated cost" in html and "Why:" in html and "Roman triple-arched gate" in html
+
+
+@pytest.mark.parametrize("code", ["en", "tr", "ar"])
+def test_editing_keeps_the_language(code):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    page = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    state = re.search(r"name=\"state\" value='(.*?)'", page).group(1)
+    r = client.post("/edit", data={"state": state, "action": "choose:0:2"})
+    assert r.status_code == 200 and b"opt_" not in r.data and b"{" not in re.sub(
+        rb"<script.*?</script>|value='.*?'", b"", r.data, flags=re.S)

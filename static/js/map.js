@@ -1,5 +1,6 @@
 const COLORS = ["#d62828", "#1d4ed8", "#f77f00", "#6a4c93", "#2a9d8f", "#b5179e", "#4d4d4d"];
 const itinerary = window.ITINERARY || [];
+const T = window.I18N_MAP || { free: "Free", perPerson: "{price} TL per person" };
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, function (c) {
@@ -46,12 +47,14 @@ itinerary.forEach(function (day, d) {
     line.push(position);
     allPoints.push(position);
 
-    const price = stop.price_tl > 0 ? Math.round(stop.price_tl) + " TL per person" : "Free";
+    const price = stop.price_tl > 0
+      ? T.perPerson.replace("{price}", Math.round(stop.price_tl))
+      : T.free;
     const marker = L.marker(position, { icon: numberIcon(i + 1, color) }).addTo(map);
     marker.bindPopup(
       "<strong>" + escapeHtml(stop.name) + "</strong><br>" +
       escapeHtml(stop.start) + " - " + escapeHtml(stop.end) + "<br>" +
-      escapeHtml(stop.area) + " &middot; " + price
+      escapeHtml(stop.area) + " &middot; " + escapeHtml(price)
     );
     markers[d + "-" + i] = marker;
   });

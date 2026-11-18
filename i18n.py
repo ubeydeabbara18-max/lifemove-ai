@@ -19,7 +19,10 @@ SAFE_NEXT_PAGES = {"/", "/limitations"}
 
 
 def current_language():
-    return g.get("lang", DEFAULT_LANGUAGE)
+    try:
+        return g.get("lang", DEFAULT_LANGUAGE)
+    except RuntimeError:  # used outside a web request (tests, scripts)
+        return DEFAULT_LANGUAGE
 
 
 def t(key, **values):
