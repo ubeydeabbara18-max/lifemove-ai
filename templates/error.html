@@ -6,7 +6,7 @@
 <div class="info-page">
   <h1>{{ title }}</h1>
   <p>{{ message }}</p>
-  <p class="error-code">Error {{ code }}</p>
-  <a href="{{ url_for('home') }}" class="btn">Plan a trip</a>
+  <p class="error-code">{{ t('error_label') }} {{ code }}</p>
+  <a href="{{ url_for('home') }}" class="btn">{{ t('btn_plan_trip') }}</a>
 </div>
 {% endblock %}

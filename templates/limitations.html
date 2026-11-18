@@ -1,53 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}Limitations and data sources{% endblock %}
+{% block title %}{{ t('limits_title') }}{% endblock %}
 
 {% block content %}
 <div class="info-page">
-  <h1>Limitations and data sources</h1>
-  <p>LifeMove AI is a student project. It gives a helpful first draft of a trip, not a booking.</p>
+  <h1>{{ t('limits_title') }}</h1>
+  <p>{{ t('limits_intro') }}</p>
 
-  <h2>Prices and costs</h2>
+  <h2>{{ t('h_prices') }}</h2>
   <ul>
-    <li>Prices are estimates. Entrance fees come from official tariffs found on secondary
-        websites, converted to TL on 13 November 2026. Restaurant and cafe prices are typical
-        spending per person and may differ from the menu.</li>
-    <li>In Istanbul, public transport uses the Istanbulkart full fare (46.20 TL per ride, valid from
-        20 July 2026). Ferries, taxis, breakfast, shopping and travel to and from your hotel are not included.</li>
-    <li>Antalya is an early pilot city. Its entrance fees, meal prices and tram and bus fare are
-        estimates that have not been verified, so treat its costs as rough guides.</li>
+    <li>{{ t('prices_1') }}</li>
+    <li>{{ t('prices_2') }}</li>
+    <li>{{ t('prices_3') }}</li>
   </ul>
 
-  <h2>Opening hours</h2>
+  <h2>{{ t('h_hours') }}</h2>
   <ul>
-    <li>Opening hours and closed days are not checked. For example, some museums close on one day
-        of the week and the Grand Bazaar closes on Sundays. Check before you go.</li>
-    <li>Prayer times can limit visits to mosques.</li>
+    <li>{{ t('hours_1') }}</li>
+    <li>{{ t('hours_2') }}</li>
   </ul>
 
-  <h2>Routes and travel time</h2>
+  <h2>{{ t('h_routes') }}</h2>
   <ul>
-    <li>Travel time is estimated from the straight-line distance. It does not use live traffic.</li>
-    <li>The lines on the map connect the stops in order. They are not real routes.</li>
+    <li>{{ t('routes_1') }}</li>
+    <li>{{ t('routes_2') }}</li>
   </ul>
 
-  <h2>How places are chosen</h2>
+  <h2>{{ t('h_choose') }}</h2>
   <ul>
-    <li>Each place gets a score from your interests (50%), your budget (30%) and its popularity (20%),
-        based on its rating and number of reviews.</li>
-    <li>Two cities are available: Istanbul (the main pilot city) and Antalya.
-        Antalya has fewer places, so trips there are limited to 2 days.
-        In Istanbul, many restaurants are in the historic area, so meals can be far from some sights.</li>
-    <li>LifeMove AI does not ask for names or accounts and does not store your trip details.
-        The trip you enter is used only to build the plan on the page.</li>
+    <li>{{ t('choose_1') }}</li>
+    <li>{{ t('choose_2') }}</li>
+    <li>{{ t('choose_3') }}</li>
   </ul>
 
-  <h2>Data sources</h2>
+  <h2>{{ t('h_sources') }}</h2>
   <ul>
-    <li>For Istanbul, coordinates and ratings were collected from Google Maps on 16 November 2026. For Antalya, coordinates come from Wikipedia, Sygic and Google Maps links on Wanderlog (17 November 2026); ratings are available for restaurants only.</li>
-    <li>Data can become out of date. Always confirm important details.</li>
+    <li>{{ t('sources_1') }}</li>
+    <li>{{ t('sources_2') }}</li>
   </ul>
 
-  <a href="{{ url_for('home') }}" class="btn secondary">Back to the planner</a>
+  <a href="{{ url_for('home') }}" class="btn secondary">{{ t('btn_back') }}</a>
 </div>
 {% endblock %}

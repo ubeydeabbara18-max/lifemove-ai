@@ -40,55 +40,60 @@ def _to_float(text):
 
 
 def validate_trip(form):
-    """Check the trip form. Returns (clean_data, errors)."""
+    """Check the trip form. Returns (clean_data, errors).
+
+    Each error is (translation key, values for the text), so the page can show
+    it in the visitor's language.
+    """
     data = {}
     errors = {}
 
     destination = form.get("destination", "").strip()
     if not destination:
-        errors["destination"] = "Please choose a destination."
+        errors["destination"] = ("err_destination_empty", {})
     elif destination not in DESTINATIONS:
-        errors["destination"] = "This destination is not available yet."
+        errors["destination"] = ("err_destination_unknown", {})
     else:
         data["destination"] = destination
 
     days = _to_int(form.get("days"))
     if days is None:
-        errors["days"] = "Please enter the number of days as a whole number."
+        errors["days"] = ("err_days_whole", {})
     elif not MIN_DAYS <= days <= MAX_DAYS:
-        errors["days"] = f"Trip duration must be between {MIN_DAYS} and {MAX_DAYS} days."
+        errors["days"] = ("err_days_range", {"min": MIN_DAYS, "max": MAX_DAYS})
     elif "destination" in data and days > CITY_MAX_DAYS[destination]:
         errors["days"] = (
-            f"{destination} is available for up to "
-            f"{CITY_MAX_DAYS[destination]} days in this version."
+            "err_days_city",
+            {"city": destination, "max": CITY_MAX_DAYS[destination]},
         )
     else:
         data["days"] = days
 
     travelers = _to_int(form.get("travelers"))
     if travelers is None:
-        errors["travelers"] = "Please enter the number of travelers as a whole number."
+        errors["travelers"] = ("err_travelers_whole", {})
     elif not MIN_TRAVELERS <= travelers <= MAX_TRAVELERS:
         errors["travelers"] = (
-            f"Number of travelers must be between {MIN_TRAVELERS} and {MAX_TRAVELERS}."
+            "err_travelers_range",
+            {"min": MIN_TRAVELERS, "max": MAX_TRAVELERS},
         )
     else:
         data["travelers"] = travelers
 
     budget = _to_float(form.get("budget"))
     if budget is None:
-        errors["budget"] = "Please enter your total budget as a number."
+        errors["budget"] = ("err_budget_number", {})
     elif budget <= 0:
-        errors["budget"] = "Budget must be greater than zero."
+        errors["budget"] = ("err_budget_zero", {})
     elif budget > MAX_BUDGET:
-        errors["budget"] = "Budget is too large. Please enter a realistic amount."
+        errors["budget"] = ("err_budget_large", {})
     else:
         data["budget"] = budget
 
     valid_values = {value for value, _ in INTERESTS}
     chosen = [i for i in form.getlist("interests") if i in valid_values]
     if not chosen:
-        errors["interests"] = "Please select at least one interest."
+        errors["interests"] = ("err_interests", {})
     else:
         data["interests"] = chosen
 

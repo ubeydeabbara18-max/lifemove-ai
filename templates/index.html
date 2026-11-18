@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Plan your trip</h1>
-<p class="subtitle">Tell us about your trip and we will build a daily plan.</p>
+<h1>{{ t('form_title') }}</h1>
+<p class="subtitle">{{ t('form_subtitle') }}</p>
 
 <form id="trip-form" method="post" action="{{ url_for('plan') }}" novalidate>
 
   <div class="field">
-    <label for="destination">Destination</label>
+    <label for="destination">{{ t('label_destination') }}</label>
     <select id="destination" name="destination">
-      <option value="">Choose a city...</option>
+      <option value="">{{ t('choose_city') }}</option>
       {% for d in destinations %}
-      <option value="{{ d }}" {% if values.get('destination') == d %}selected{% endif %}>{{ d }}</option>
+      <option value="{{ d }}" {% if values.get('destination') == d %}selected{% endif %}>{{ t('city_' ~ d) }}</option>
       {% endfor %}
     </select>
     <span class="error" id="err-destination">{{ errors.get('destination', '') }}</span>
@@ -19,41 +19,53 @@
 
   <div class="row">
     <div class="field">
-      <label for="days">Days (1-7)</label>
+      <label for="days">{{ t('label_days') }}</label>
       <input type="number" id="days" name="days" min="1" max="7" value="{{ values.get('days', '') }}">
       <span class="error" id="err-days">{{ errors.get('days', '') }}</span>
     </div>
 
     <div class="field">
-      <label for="travelers">Travelers (1-10)</label>
+      <label for="travelers">{{ t('label_travelers') }}</label>
       <input type="number" id="travelers" name="travelers" min="1" max="10" value="{{ values.get('travelers', '') }}">
       <span class="error" id="err-travelers">{{ errors.get('travelers', '') }}</span>
     </div>
   </div>
 
   <div class="field">
-    <label for="budget">Total budget for the whole group (TL)</label>
+    <label for="budget">{{ t('label_budget') }}</label>
     <input type="number" id="budget" name="budget" min="1" step="any" value="{{ values.get('budget', '') }}">
     <span class="error" id="err-budget">{{ errors.get('budget', '') }}</span>
   </div>
 
   <div class="field">
-    <span class="label">Interests (choose at least one)</span>
+    <span class="label">{{ t('label_interests') }}</span>
     <div class="checks">
       {% for value, label in interests %}
       <label class="check">
         <input type="checkbox" name="interests" value="{{ value }}" {% if value in selected %}checked{% endif %}>
-        {{ label }}
+        {{ t('interest_' ~ value) }}
       </label>
       {% endfor %}
     </div>
     <span class="error" id="err-interests">{{ errors.get('interests', '') }}</span>
   </div>
 
-  <button type="submit" class="btn">Create my plan</button>
+  <button type="submit" class="btn">{{ t('btn_create') }}</button>
 </form>
 {% endblock %}
 
 {% block scripts %}
+<script>
+window.I18N = {
+  destination: {{ t('err_destination_empty') | tojson }},
+  daysWhole: {{ t('err_days_whole') | tojson }},
+  daysRange: {{ t('err_days_range') | tojson }},
+  travelersWhole: {{ t('err_travelers_whole') | tojson }},
+  travelersRange: {{ t('err_travelers_range') | tojson }},
+  budgetNumber: {{ t('err_budget_number') | tojson }},
+  budgetZero: {{ t('err_budget_zero') | tojson }},
+  interests: {{ t('err_interests') | tojson }}
+};
+</script>
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 {% endblock %}

@@ -1,11 +1,9 @@
 """Information page (limitations) and friendly error pages."""
 from flask import render_template
 
-MESSAGES = {
-    404: ("Page not found", "The page you are looking for does not exist."),
-    405: ("This page cannot be opened directly", "Please start from the trip form."),
-    500: ("Something went wrong", "An unexpected error happened. Please try again."),
-}
+from i18n import t
+
+ERROR_CODES = (404, 405, 500)
 
 
 def register_info_pages(app):
@@ -15,9 +13,15 @@ def register_info_pages(app):
 
     def show_error(error):
         code = getattr(error, "code", 500)
-        title, message = MESSAGES.get(code, MESSAGES[500])
-        page = render_template("error.html", title=title, message=message, code=code)
+        if code not in ERROR_CODES:
+            code = 500
+        page = render_template(
+            "error.html",
+            title=t(f"err{code}_title"),
+            message=t(f"err{code}_text"),
+            code=code,
+        )
         return page, code
 
-    for code in MESSAGES:
+    for code in ERROR_CODES:
         app.register_error_handler(code, show_error)

@@ -1,19 +1,23 @@
 const form = document.getElementById("trip-form");
+const T = window.I18N || {};
 
 function setError(name, message) {
   document.getElementById("err-" + name).textContent = message;
 }
 
-function checkWholeNumber(name, label, min, max) {
+function fill(text, min, max) {
+  return text.replace("{min}", min).replace("{max}", max);
+}
+
+function checkWholeNumber(name, min, max) {
   const raw = form.elements[name].value.trim();
   const value = Number(raw);
   if (raw === "" || !Number.isInteger(value)) {
-    setError(name, "Please enter " + label + " as a whole number.");
+    setError(name, T[name + "Whole"]);
     return false;
   }
   if (value < min || value > max) {
-    setError(name, label.charAt(0).toUpperCase() + label.slice(1) +
-      " must be between " + min + " and " + max + ".");
+    setError(name, fill(T[name + "Range"], min, max));
     return false;
   }
   setError(name, "");
@@ -24,22 +28,22 @@ form.addEventListener("submit", function (event) {
   let ok = true;
 
   if (form.elements["destination"].value === "") {
-    setError("destination", "Please choose a destination.");
+    setError("destination", T.destination);
     ok = false;
   } else {
     setError("destination", "");
   }
 
-  ok = checkWholeNumber("days", "the number of days", 1, 7) && ok;
-  ok = checkWholeNumber("travelers", "the number of travelers", 1, 10) && ok;
+  ok = checkWholeNumber("days", 1, 7) && ok;
+  ok = checkWholeNumber("travelers", 1, 10) && ok;
 
   const budgetRaw = form.elements["budget"].value.trim();
   const budget = Number(budgetRaw);
   if (budgetRaw === "" || Number.isNaN(budget)) {
-    setError("budget", "Please enter your total budget as a number.");
+    setError("budget", T.budgetNumber);
     ok = false;
   } else if (budget <= 0) {
-    setError("budget", "Budget must be greater than zero.");
+    setError("budget", T.budgetZero);
     ok = false;
   } else {
     setError("budget", "");
@@ -47,7 +51,7 @@ form.addEventListener("submit", function (event) {
 
   const anyChecked = form.querySelectorAll('input[name="interests"]:checked').length > 0;
   if (!anyChecked) {
-    setError("interests", "Please select at least one interest.");
+    setError("interests", T.interests);
     ok = false;
   } else {
     setError("interests", "");

@@ -4,10 +4,23 @@ from flask import render_template
 from budget import calculate_budget
 from editing import state_from_itinerary
 from explain import why_text
+from i18n import t
 from validation import DESTINATIONS, INTERESTS
 
 
+def translate_errors(errors):
+    """Turn (key, values) pairs from validation into text in the current language."""
+    texts = {}
+    for field, (key, params) in errors.items():
+        params = dict(params)
+        if "city" in params:
+            params["city"] = t("city_" + params["city"])
+        texts[field] = t(key, **params)
+    return texts
+
+
 def render_form(values, selected, errors, status=200):
+    errors = translate_errors(errors)
     return (
         render_template(
             "index.html",

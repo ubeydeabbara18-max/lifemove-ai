@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}" dir="{{ text_dir }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +8,28 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/budget.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/stops.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lang.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
   <header class="site-header">
     <a href="{{ url_for('home') }}" class="logo">LifeMove AI</a>
+
+    <form method="post" action="{{ url_for('language') }}" class="lang-form">
+      <input type="hidden" name="next" value="{{ request.path }}">
+      {% if state is defined %}<input type="hidden" name="state" value='{{ state | tojson }}'>{% endif %}
+      <details class="lang-menu">
+        <summary aria-label="{{ t('language') }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+          <span>{{ languages[lang] }}</span>
+        </summary>
+        <div class="lang-options">
+          {% for code, name in languages.items() %}
+          <button type="submit" name="lang" value="{{ code }}" class="lang-option{% if code == lang %} current{% endif %}">{{ name }}</button>
+          {% endfor %}
+        </div>
+      </details>
+    </form>
   </header>
 
   <main class="container">
@@ -20,10 +37,9 @@
   </main>
 
   <footer class="site-footer">
-    Prices, opening hours, route and travel information are estimates and may change.
-    Please verify them before you travel.
+    {{ t('footer_note') }}
     <br>
-    <a href="{{ url_for('limitations') }}">Limitations and data sources</a>
+    <a href="{{ url_for('limitations') }}">{{ t('footer_limits') }}</a>
   </footer>
 
   {% block scripts %}{% endblock %}
