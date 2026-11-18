@@ -5,6 +5,7 @@ the visitor is stored.
 """
 from flask import g, request
 
+from assistant import CHIPS
 from translations import TEXT
 
 LANGUAGES = {"en": "English", "tr": "Türkçe", "ar": "العربية"}
@@ -59,4 +60,5 @@ def register_language(app):
             "lang": lang,
             "text_dir": "rtl" if lang in RTL_LANGUAGES else "ltr",
             "languages": LANGUAGES,
+            "assistant_chips": CHIPS,
         }

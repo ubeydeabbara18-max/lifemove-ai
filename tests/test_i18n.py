@@ -215,3 +215,43 @@ def test_arabic_letters_are_joined_for_the_pdf():
     assert shape("بي") == "ﺑﻲ"          # beginning form + final form
     assert shape("لا") == "ﻻ"                # lam-alef ligature
     assert visual("abc 12") == "abc 12"           # Latin text keeps its order
+
+
+@pytest.mark.parametrize("code", ["en", "tr", "ar"])
+def test_every_suggested_question_gets_its_own_answer(code):
+    from assistant import TOPICS
+    from translations import TEXT
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    for topic in TOPICS:
+        reply = client.post("/ask", json={"question": TEXT[code]["q_" + topic]}).get_json()
+        assert reply["topic"] == topic
+        assert reply["answer"] == TEXT[code]["a_" + topic]
+
+
+def test_assistant_understands_other_languages_and_answers_in_the_site_language():
+    client = app.test_client()
+    client.set_cookie("lang", "tr")
+    reply = client.post("/ask", json={"question": "كم تكلف الرحلة؟"}).get_json()
+    assert reply["topic"] == "cost" and "tahmin" in reply["answer"].lower()
+
+
+def test_assistant_unknown_question_and_bad_input():
+    client = app.test_client()
+    assert client.post("/ask", json={"question": "xyzzy plugh"}).get_json()["topic"] is None
+    assert client.post("/ask", data="not json").status_code == 200
+    assert client.post("/ask", json={"question": 123}).status_code == 200
+
+
+def test_assistant_is_on_every_page():
+    client = app.test_client()
+    assert 'id="assistant-toggle"' in client.get("/").get_data(as_text=True)
+    assert 'id="assistant-toggle"' in client.get("/limitations").get_data(as_text=True)
+    assert 'id="assistant-toggle"' in client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+
+
+@pytest.mark.parametrize("text,topic", [("مرحبا", "hello"), ("Hello", "hello"), ("Merhaba", "hello"),
+                                        ("شكراً", "thanks"), ("teşekkürler", "thanks"), ("this", None)])
+def test_assistant_greetings_and_thanks(text, topic):
+    reply = app.test_client().post("/ask", json={"question": text}).get_json()
+    assert reply["topic"] == topic

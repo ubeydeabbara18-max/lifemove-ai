@@ -1,9 +1,10 @@
-from flask import Flask, g, make_response, redirect, request, url_for
+from flask import Flask, g, jsonify, make_response, redirect, request, url_for
 
 from editing import apply_action, build_itinerary, parse_state
-from i18n import LANGUAGES, register_language, safe_next, set_language_cookie
+from i18n import LANGUAGES, register_language, safe_next, set_language_cookie, t
 from info import register_info_pages
 from itinerary import generate_itinerary
+from assistant import find_topic
 from budget import calculate_budget
 from pages import prepare_plan, render_form, render_plan
 from replacing import apply_replace, start_choosing
@@ -59,6 +60,16 @@ def pdf():
     response.headers["Content-Disposition"] = 'attachment; filename="lifemove-plan-{}.pdf"'.format(
         trip["destination"].lower())
     return response
+
+
+@app.route("/ask", methods=["POST"])
+def ask():
+    """Answer a question about the website. The question is not stored."""
+    data = request.get_json(silent=True) or {}
+    question = str(data.get("question", "")).strip()
+    topic = find_topic(question) if question else None
+    answer = t("a_" + topic) if topic else t("as_fallback")
+    return jsonify(answer=answer, topic=topic)
 
 
 @app.route("/language", methods=["POST"])
