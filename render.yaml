@@ -1,0 +1,8 @@
+# Settings for hosting LifeMove AI on Render (free plan).
+services:
+  - type: web
+    name: lifemove-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python database.py
+    startCommand: gunicorn app:app
