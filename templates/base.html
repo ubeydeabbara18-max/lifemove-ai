@@ -4,42 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}LifeMove AI{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c2340'/%3E%3Cpath d='M7 22 L14 11 L20 19 L26 9' fill='none' stroke='%2300b4c3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='22' r='3' fill='%23ff6b3d'/%3E%3Ccircle cx='26' cy='9' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/budget.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/stops.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/lang.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
   <header class="site-header">
-    <a href="{{ url_for('home') }}" class="logo">LifeMove AI</a>
+    <div class="header-inner">
+      <a href="{{ url_for('home') }}" class="logo">
+        <svg class="logo-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffffff" fill-opacity="0.12"/><path d="M7 22 L14 11 L20 19 L26 9" fill="none" stroke="#00b4c3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="22" r="3" fill="#ff6b3d"/><circle cx="26" cy="9" r="3" fill="#ffffff"/></svg>
+        <span>LifeMove AI</span>
+      </a>
 
-    <form method="post" action="{{ url_for('language') }}" class="lang-form">
-      <input type="hidden" name="next" value="{{ request.path }}">
-      {% if state is defined %}<input type="hidden" name="state" value='{{ state | tojson }}'>{% endif %}
-      <details class="lang-menu">
-        <summary aria-label="{{ t('language') }}">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-          <span>{{ languages[lang] }}</span>
-        </summary>
-        <div class="lang-options">
-          {% for code, name in languages.items() %}
-          <button type="submit" name="lang" value="{{ code }}" class="lang-option{% if code == lang %} current{% endif %}">{{ name }}</button>
-          {% endfor %}
-        </div>
-      </details>
-    </form>
+      <form method="post" action="{{ url_for('language') }}" class="lang-form">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        {% if state is defined %}<input type="hidden" name="state" value='{{ state | tojson }}'>{% endif %}
+        <details class="lang-menu">
+          <summary aria-label="{{ t('language') }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            <span>{{ languages[lang] }}</span>
+          </summary>
+          <div class="lang-options">
+            {% for code, name in languages.items() %}
+            <button type="submit" name="lang" value="{{ code }}" class="lang-option{% if code == lang %} current{% endif %}">{{ name }}</button>
+            {% endfor %}
+          </div>
+        </details>
+      </form>
+    </div>
   </header>
 
-  <main class="container">
+  <main class="{% block main_class %}container{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    {{ t('footer_note') }}
-    <br>
-    <a href="{{ url_for('limitations') }}">{{ t('footer_limits') }}</a>
+    <p>{{ t('footer_note') }}</p>
+    <p>{{ t('footer_privacy') }} &middot; <a href="{{ url_for('limitations') }}">{{ t('footer_limits') }}</a></p>
   </footer>
 
   {% block scripts %}{% endblock %}

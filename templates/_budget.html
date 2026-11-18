@@ -9,6 +9,9 @@
     <tr><td>{{ t('b_budget') }}</td><td><bdi dir="ltr">{{ "{:,.0f}".format(budget.budget) }} TL</bdi></td></tr>
   </table>
 
+  {% set pct = ([(tot.total / budget.budget * 100) | round | int, 100] | min) if budget.budget else 100 %}
+  <div class="meter" role="img" aria-label="{{ t('b_used', pct=pct) }}"><span style="width: {{ pct }}%"></span></div>
+
   {% if budget.over_budget %}
   <p class="warn">
     {{ t('b_over', amount="{:,.0f}".format(-budget.difference)) }}

@@ -23,6 +23,12 @@
 
 {% include "_budget.html" %}
 
+<section class="ai-note-card">
+  <h2>{{ t('plan_ai_title') }}</h2>
+  <p>{{ t('plan_ai_text', match=ai.match, interests=interest_names | join(t('join_sep')),
+         wi=ai.weights.interest, wb=ai.weights.budget, wp=ai.weights.popularity) }}</p>
+</section>
+
 <div class="legend">
   {% for day in itinerary %}
   <span class="legend-item">

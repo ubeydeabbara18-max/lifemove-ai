@@ -135,3 +135,42 @@ def test_editing_keeps_the_language(code):
     r = client.post("/edit", data={"state": state, "action": "choose:0:2"})
     assert r.status_code == 200 and b"opt_" not in r.data and b"{" not in re.sub(
         rb"<script.*?</script>|value='.*?'", b"", r.data, flags=re.S)
+
+
+@pytest.mark.parametrize("code,word", [("en", "How LifeMove AI chooses your places"),
+                                       ("tr", "LifeMove AI yerleri nasıl seçer"),
+                                       ("ar", "كيف يختار LifeMove AI أماكنك")])
+def test_home_page_explains_the_ai_and_privacy(code, word):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.get("/").get_data(as_text=True)
+    assert word in html and "50%" in html and "30%" in html and "20%" in html
+    assert "privacy" in html.lower() or "gizli" in html or "خاصة" in html
+
+
+@pytest.mark.parametrize("code,word", [("en", "How this plan was built"),
+                                       ("tr", "Bu plan nasıl oluşturuldu"),
+                                       ("ar", "كيف بُنيت هذه الخطة")])
+def test_plan_page_shows_how_it_was_built(code, word):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert word in html and 'class="meter"' in html
+
+
+def test_pages_load_no_external_fonts():
+    html = app.test_client().get("/").get_data(as_text=True)
+    assert "fonts.googleapis" not in html and "fonts.gstatic" not in html
+
+
+@pytest.mark.parametrize("code,word", [("en", "Suggested time"), ("tr", "Önerilen süre"), ("ar", "المدة المقترحة")])
+def test_stop_details_are_translated(code, word):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert 'class="more"' in html and word in html
+
+
+def test_no_zero_minute_travel_lines():
+    html = app.test_client().post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    assert "0 min (0.0 km)" not in html

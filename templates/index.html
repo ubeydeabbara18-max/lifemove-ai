@@ -1,57 +1,121 @@
 {% extends "base.html" %}
 
+{% block main_class %}home{% endblock %}
+
 {% block content %}
-<h1>{{ t('form_title') }}</h1>
-<p class="subtitle">{{ t('form_subtitle') }}</p>
-
-<form id="trip-form" method="post" action="{{ url_for('plan') }}" novalidate>
-
-  <div class="field">
-    <label for="destination">{{ t('label_destination') }}</label>
-    <select id="destination" name="destination">
-      <option value="">{{ t('choose_city') }}</option>
-      {% for d in destinations %}
-      <option value="{{ d }}" {% if values.get('destination') == d %}selected{% endif %}>{{ t('city_' ~ d) }}</option>
-      {% endfor %}
-    </select>
-    <span class="error" id="err-destination">{{ errors.get('destination', '') }}</span>
-  </div>
-
-  <div class="row">
-    <div class="field">
-      <label for="days">{{ t('label_days') }}</label>
-      <input type="number" id="days" name="days" min="1" max="7" value="{{ values.get('days', '') }}">
-      <span class="error" id="err-days">{{ errors.get('days', '') }}</span>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>{{ t('hero_title') }}</h1>
+      <p>{{ t('hero_text') }}</p>
+      <svg class="hero-route" viewBox="0 0 420 120" aria-hidden="true" focusable="false">
+        <path d="M24 88 C 90 88, 96 30, 160 34 S 230 96, 286 66 S 360 20, 396 30" fill="none" stroke="#7fd6df" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+        <g font-size="13" font-weight="700" text-anchor="middle" fill="#fff">
+          <circle cx="24" cy="88" r="14" fill="#d62828"/><text x="24" y="93">1</text>
+          <circle cx="160" cy="34" r="14" fill="#1d4ed8"/><text x="160" y="39">2</text>
+          <circle cx="286" cy="66" r="14" fill="#f77f00"/><text x="286" y="71">3</text>
+          <circle cx="396" cy="30" r="14" fill="#2a9d8f"/><text x="396" y="35">4</text>
+        </g>
+      </svg>
     </div>
 
-    <div class="field">
-      <label for="travelers">{{ t('label_travelers') }}</label>
-      <input type="number" id="travelers" name="travelers" min="1" max="10" value="{{ values.get('travelers', '') }}">
-      <span class="error" id="err-travelers">{{ errors.get('travelers', '') }}</span>
+    <form id="trip-form" class="trip-card" method="post" action="{{ url_for('plan') }}" novalidate>
+      <h2>{{ t('form_title') }}</h2>
+
+      <div class="field">
+        <label for="destination">{{ t('label_destination') }}</label>
+        <select id="destination" name="destination">
+          <option value="">{{ t('choose_city') }}</option>
+          {% for d in destinations %}
+          <option value="{{ d }}" {% if values.get('destination') == d %}selected{% endif %}>{{ t('city_' ~ d) }}</option>
+          {% endfor %}
+        </select>
+        <span class="error" id="err-destination">{{ errors.get('destination', '') }}</span>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="days">{{ t('label_days') }}</label>
+          <input type="number" id="days" name="days" min="1" max="7" value="{{ values.get('days', '') }}">
+          <span class="error" id="err-days">{{ errors.get('days', '') }}</span>
+        </div>
+
+        <div class="field">
+          <label for="travelers">{{ t('label_travelers') }}</label>
+          <input type="number" id="travelers" name="travelers" min="1" max="10" value="{{ values.get('travelers', '') }}">
+          <span class="error" id="err-travelers">{{ errors.get('travelers', '') }}</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="budget">{{ t('label_budget') }}</label>
+        <input type="number" id="budget" name="budget" min="1" step="any" value="{{ values.get('budget', '') }}">
+        <span class="error" id="err-budget">{{ errors.get('budget', '') }}</span>
+      </div>
+
+      <div class="field">
+        <span class="label">{{ t('label_interests') }}</span>
+        <div class="checks">
+          {% for value, label in interests %}
+          <label class="check">
+            <input type="checkbox" name="interests" value="{{ value }}" {% if value in selected %}checked{% endif %}>
+            <span>{{ t('interest_' ~ value) }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <span class="error" id="err-interests">{{ errors.get('interests', '') }}</span>
+      </div>
+
+      <button type="submit" class="btn">{{ t('btn_create') }}</button>
+    </form>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <div class="section-inner">
+    <h2>{{ t('ai_title') }}</h2>
+    <p class="lead">{{ t('ai_intro') }}</p>
+
+    <div class="weight-bar" role="img"
+         aria-label="{{ t('ai_w_interest') }} {{ weights.interest }}%, {{ t('ai_w_budget') }} {{ weights.budget }}%, {{ t('ai_w_popularity') }} {{ weights.popularity }}%">
+      <span class="w-interest" style="flex: {{ weights.interest }}"></span>
+      <span class="w-budget" style="flex: {{ weights.budget }}"></span>
+      <span class="w-popularity" style="flex: {{ weights.popularity }}"></span>
+    </div>
+
+    <div class="weights">
+      <div class="weight w-interest">
+        <strong>{{ weights.interest }}%</strong>
+        <h3>{{ t('ai_w_interest') }}</h3>
+        <p>{{ t('ai_w_interest_text') }}</p>
+      </div>
+      <div class="weight w-budget">
+        <strong>{{ weights.budget }}%</strong>
+        <h3>{{ t('ai_w_budget') }}</h3>
+        <p>{{ t('ai_w_budget_text') }}</p>
+      </div>
+      <div class="weight w-popularity">
+        <strong>{{ weights.popularity }}%</strong>
+        <h3>{{ t('ai_w_popularity') }}</h3>
+        <p>{{ t('ai_w_popularity_text') }}</p>
+      </div>
+    </div>
+
+    <p class="ai-route">{{ t('ai_route') }}</p>
+    <p class="ai-note">{{ t('ai_note') }}</p>
+  </div>
+</section>
+
+<section class="privacy">
+  <div class="section-inner privacy-inner">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div>
+      <h2>{{ t('privacy_title') }}</h2>
+      <p>{{ t('privacy_text') }}</p>
+      <p class="privacy-logs">{{ t('privacy_logs') }}</p>
     </div>
   </div>
-
-  <div class="field">
-    <label for="budget">{{ t('label_budget') }}</label>
-    <input type="number" id="budget" name="budget" min="1" step="any" value="{{ values.get('budget', '') }}">
-    <span class="error" id="err-budget">{{ errors.get('budget', '') }}</span>
-  </div>
-
-  <div class="field">
-    <span class="label">{{ t('label_interests') }}</span>
-    <div class="checks">
-      {% for value, label in interests %}
-      <label class="check">
-        <input type="checkbox" name="interests" value="{{ value }}" {% if value in selected %}checked{% endif %}>
-        {{ t('interest_' ~ value) }}
-      </label>
-      {% endfor %}
-    </div>
-    <span class="error" id="err-interests">{{ errors.get('interests', '') }}</span>
-  </div>
-
-  <button type="submit" class="btn">{{ t('btn_create') }}</button>
-</form>
+</section>
 {% endblock %}
 
 {% block scripts %}

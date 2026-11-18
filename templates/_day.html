@@ -7,7 +7,7 @@
     {% for stop in day.stops %}
     {% set i = loop.index0 %}
     {% set url = url_for('edit') ~ '#day-' ~ day.day %}
-    {% if stop.travel_from_previous %}
+    {% if stop.travel_from_previous and stop.travel_from_previous.minutes > 0 %}
     <li class="travel">
       {{ t('travel_line', mode=t('mode_' ~ stop.travel_from_previous.mode),
            minutes=stop.travel_from_previous.minutes, km=stop.travel_from_previous.km) }}
@@ -24,6 +24,25 @@
         </div>
         <div class="desc">{{ stop.description }}</div>
         {% if stop.why %}<div class="why">{{ t('why_label') }} {{ stop.why }}</div>{% endif %}
+        <details class="more">
+          <summary>{{ t('details') }}</summary>
+          <dl>
+            <dt>{{ t('d_duration') }}</dt>
+            <dd>{{ t('d_minutes', n=stop.duration_min) }}</dd>
+            {% if stop.rating %}
+            <dt>{{ t('d_rating') }}</dt>
+            <dd><bdi dir="ltr">&#9733; {{ stop.rating }}</bdi>{% if stop.rating_count %} ({{ t('d_reviews', n="{:,}".format(stop.rating_count)) }}){% endif %}</dd>
+            {% endif %}
+            {% if stop.price_level %}
+            <dt>{{ t('d_price') }}</dt>
+            <dd><bdi dir="ltr">{{ '$' * stop.price_level }}<span class="faint">{{ '$' * (4 - stop.price_level) }}</span></bdi></dd>
+            {% endif %}
+            {% if stop.topics %}
+            <dt>{{ t('d_topics') }}</dt>
+            <dd class="chips">{% for k in stop.topics %}<span class="tag">{{ t('interest_' ~ k) }}</span>{% endfor %}</dd>
+            {% endif %}
+          </dl>
+        </details>
       </div>
       <div class="stop-actions">
         {% if not loop.first %}<button type="submit" name="action" value="up:{{ d }}:{{ i }}" formaction="{{ url }}" class="edit-btn" title="{{ t('title_up') }}">&uarr;</button>{% endif %}
