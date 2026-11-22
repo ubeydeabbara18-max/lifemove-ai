@@ -658,3 +658,9 @@ input[type="number"]:focus, select:focus { outline: 3px solid #bcd0ff; border-co
   .btn:hover, .weight:hover, .stop:hover { transform: none; }
 }
 @media print { * { animation: none !important; } }
+
+/* ---------- Google Maps link ---------- */
+.gmaps-link { color: var(--cobalt); font-weight: 600; text-decoration: none; }
+.gmaps-link:hover { text-decoration: underline; }
+.gmaps-link::before { content: "\1F4CD\00a0"; }
+.leaflet-popup-content .gmaps-link { display: inline-block; margin-top: 6px; }

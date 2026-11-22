@@ -255,3 +255,15 @@ def test_assistant_is_on_every_page():
 def test_assistant_greetings_and_thanks(text, topic):
     reply = app.test_client().post("/ask", json={"question": text}).get_json()
     assert reply["topic"] == topic
+
+
+@pytest.mark.parametrize("code,word", [("en", "Open in Google Maps"), ("tr", "Google Haritalar'da aç"),
+                                       ("ar", "افتح في خرائط جوجل")])
+def test_places_link_to_google_maps(code, word):
+    client = app.test_client()
+    client.set_cookie("lang", code)
+    html = client.post("/plan", data=PLAN_FORM).get_data(as_text=True)
+    import html as html_lib
+    assert "google.com/maps/search/?api=1&amp;query=" in html
+    assert "%2C%20Antalya" in html or "%2C%20Istanbul" in html
+    assert word in html_lib.unescape(html) and "openMaps" in html

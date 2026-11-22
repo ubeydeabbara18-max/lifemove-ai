@@ -1,6 +1,13 @@
 const COLORS = ["#d62828", "#1d4ed8", "#f77f00", "#6a4c93", "#2a9d8f", "#b5179e", "#4d4d4d"];
 const itinerary = window.ITINERARY || [];
-const T = window.I18N_MAP || { free: "Free", perPerson: "{price} TL per person" };
+const T = window.I18N_MAP || { free: "Free", perPerson: "{price} TL per person", openMaps: "Open in Google Maps" };
+
+// Link that opens the place in Google Maps (new tab)
+// It searches by name and city, so Google shows the real place card (reviews, photos, hours).
+function googleMapsUrl(stop) {
+  const query = T.city ? stop.name + ", " + T.city : stop.lat + "," + stop.lng;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, function (c) {
@@ -54,7 +61,9 @@ itinerary.forEach(function (day, d) {
     marker.bindPopup(
       "<strong>" + escapeHtml(stop.name) + "</strong><br>" +
       escapeHtml(stop.start) + " - " + escapeHtml(stop.end) + "<br>" +
-      escapeHtml(stop.area) + " &middot; " + escapeHtml(price)
+      escapeHtml(stop.area) + " &middot; " + escapeHtml(price) +
+      '<br><a class="gmaps-link" href="' + googleMapsUrl(stop) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(T.openMaps) + "</a>"
     );
     markers[d + "-" + i] = marker;
   });
@@ -82,7 +91,10 @@ document.querySelectorAll(".day").forEach(function (section, d) {
 
 // Click a place in the list: move the map to it
 document.querySelectorAll(".stop[data-key]").forEach(function (item) {
-  item.addEventListener("click", function () {
+  item.addEventListener("click", function (event) {
+    if (event.target.closest("a, summary")) {
+      return; // links and the Details button work on their own
+    }
     const marker = markers[item.dataset.key];
     if (!marker) {
       return;

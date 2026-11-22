@@ -63,7 +63,9 @@
 window.ITINERARY = {{ itinerary | tojson }};
 window.I18N_MAP = {
   free: {{ t('free') | tojson }},
-  perPerson: {{ t('per_person') | tojson }}
+  perPerson: {{ t('per_person') | tojson }},
+  openMaps: {{ t('open_gmaps') | tojson }},
+  city: {{ trip.destination | tojson }}
 };
 </script>
 <script src="{{ url_for('static', filename='js/map.js') }}"></script>

@@ -41,6 +41,10 @@
             <dt>{{ t('d_topics') }}</dt>
             <dd class="chips">{% for k in stop.topics %}<span class="tag">{{ t('interest_' ~ k) }}</span>{% endfor %}</dd>
             {% endif %}
+            {% if stop.lat is not none and stop.lng is not none %}
+            <dt>{{ t('d_map') }}</dt>
+            <dd><a class="gmaps-link" href="https://www.google.com/maps/search/?api=1&amp;query={{ (stop.name ~ ', ' ~ trip.destination) | urlencode }}" target="_blank" rel="noopener noreferrer">{{ t('open_gmaps') }}</a></dd>
+            {% endif %}
           </dl>
         </details>
       </div>
